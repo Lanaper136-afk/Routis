@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow" />
+    <title>Simulations de conduite : situations du code de la route belge | Routis Belgique</title>
+    <meta name="description" content="Situations de conduite illustrées pour réviser le code de la route de la Belgique : priorité de droite, stop, passages piétons, cyclistes." />
+    <link rel="canonical" href="https://code-route-gratuit-routis.netlify.app/be/simulations.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1769e0" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="../assets/be-course-base.css" />
+    <link rel="stylesheet" href="../assets/be-site.css" />
+  </head>
+  <body class="uk-site">
+    <header class="topbar">
+      <div class="topbar-start">
+        <a class="brand" href="index.html" aria-label="Accueil Routis Belgique">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 200 200" focusable="false"><path d="M154.7 129.1A62 62 0 1 1 141.5 53.9" fill="none" stroke="#fff" stroke-width="29" stroke-linecap="round"/><path d="M155.5 38.3L163.8 74.0L127.4 69.5Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M154.7 129.1A62 62 0 1 1 141.5 53.9" fill="none" stroke="#141a26" stroke-width="22" stroke-linecap="round"/><path d="M155.5 38.3L163.8 74.0L127.4 69.5Z" fill="#141a26" stroke="#141a26" stroke-width="3" stroke-linejoin="round"/><path d="M154.7 129.1A62 62 0 1 1 141.5 53.9" fill="none" stroke="#ffc928" stroke-width="3.6" stroke-dasharray="8 7"/><path d="M82 136V66h26a20.5 20.5 0 0 1 0 41H82M104 107l22 29" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Routis <small style="font-weight:800;opacity:.7">Belgique</small></span>
+        </a>
+      </div>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="nav-home" href="index.html" aria-label="Accueil Belgique" title="Accueil"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 11.5 12 4l8 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h5v-5h2v5h5v-9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="panneaux.html">Panneaux</a><a href="examens.html">Examens blancs</a><a href="simulations.html" aria-current="page">Simulations</a><a href="progression.html">Progression</a><a href="jeux.html">Jeux</a><a href="fiches.html">Fiches</a><a href="reglages.html">Réglages</a>
+      </nav>
+      <div class="topbar-end"><a class="button secondary" href="reglages.html#pays">Changer de pays</a></div>
+    </header>
+    <main id="top">
+<section class="page-hero"><p class="eyebrow">Simulations</p><h1>Simulations de conduite</h1><p>Des situations vues depuis la voiture. Choisis la bonne réaction, puis lis l'explication.</p></section><section class="hm-wrap hm-section"><div id="app"></div><p class="uk-src">Dessins simplifiés. Règles tirées des fiches Routis, établies à partir de sources publiques belges.</p></section>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Informations">
+        <a href="cours.html">Cours</a>
+        <a href="demarches-permis.html">Obtenir son permis</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="reglages.html">Réglages</a>
+        <a href="../index.html?stay=1">France</a>
+        <a href="../uk/index.html">Royaume-Uni</a>
+        <a href="../qc/index.html">Québec</a>
+        <a href="../ch/index.html">Suisse</a>
+      </nav>
+      <p>Routis Belgique · Révision gratuite du code de la route. Site indépendant, non affilié au SPF Mobilité et Transports ni aux Régions (Wallonie, Flandre, Bruxelles). Questions originales rédigées à partir de sources publiques belges : vérifie toujours les règles à jour sur mobilit.belgium.be.</p>
+    </footer>
+    <script src="be-questions-data.js"></script>
+    <script src="scene.js"></script>
+<script>
+const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=[{"t": "Priorité de droite", "q": "À un carrefour sans aucun panneau, un véhicule arrive de ta droite. Qui passe en premier ?", "o": ["Lui : la priorité de droite s'applique", "Moi, car ma route est plus large", "Moi, car je roule plus vite", "Celui qui klaxonne en premier"], "c": 0, "e": "Sans signalisation, la priorité de droite s'applique strictement : le véhicule qui vient de ta droite passe d'abord, quelle que soit la taille de la route.", "svg_sc": {"env": "village", "seed": 25, "centre": null, "objs": [{"t": "side", "side": 1, "Z1": 8, "Z2": 12}, {"t": "car", "X": 5.6, "Z": 10.5, "col": "#2d6cdf"}]}}, {"t": "Route prioritaire", "q": "Tu roules sur une route marquée du panneau « route prioritaire ». Un véhicule arrive de la droite. Que fais-tu ?", "o": ["Je continue : j'ai la priorité, en restant attentif", "Je m'arrête toujours pour le laisser passer", "Je cède car il vient de ma droite", "Je klaxonne et j'accélère"], "c": 0, "e": "Le panneau de route prioritaire te donne la priorité aux carrefours, jusqu'au panneau de fin de route prioritaire. Après lui, la priorité de droite revient.", "svg_sc": {"env": "village", "seed": 24, "centre": null, "objs": [{"t": "sign", "X": 3.7, "Z": 8, "id": "ab6"}, {"t": "side", "side": 1, "Z1": 10, "Z2": 14}, {"t": "car", "X": 5.6, "Z": 12.5, "col": "#c0392b"}]}}, {"t": "Stop", "q": "Tu arrives à un panneau STOP. Que fais-tu ?", "o": ["Je m'arrête complètement, puis je cède à toute la circulation", "Je ralentis et je passe si la voie est libre", "Je m'arrête seulement si un véhicule arrive", "Je m'arrête seulement si je tourne"], "c": 0, "e": "Le STOP impose un arrêt complet, puis on cède le passage à toute la circulation.", "svg_sc": {"env": "village", "seed": 11, "centre": null, "objs": [{"t": "stop", "Z": 9}, {"t": "sign", "X": 3.7, "Z": 10, "id": "ab4"}]}}, {"t": "Cédez le passage", "q": "Tu arrives à un panneau « cédez le passage », un véhicule arrive de la route croisée. Que fais-tu ?", "o": ["Je cède à la circulation de la route croisée", "Je passe : j'ai la priorité", "Je klaxonne pour qu'il me laisse passer", "Je passe seulement s'il est lent"], "c": 0, "e": "Le triangle pointe en bas, bord rouge : on cède le passage aux véhicules de la route croisée.", "svg_sc": {"env": "village", "seed": 23, "centre": null, "objs": [{"t": "sign", "X": 3.7, "Z": 9, "id": "ab3a"}, {"t": "side", "side": 1, "Z1": 9, "Z2": 13}, {"t": "car", "X": 5.6, "Z": 11.5, "col": "#2d6cdf"}]}}, {"t": "Passage pour piétons", "q": "Un piéton s'engage sur le passage devant toi. Que fais-tu ?", "o": ["Je m'arrête pour le laisser traverser", "J'accélère pour passer avant lui", "Je klaxonne pour qu'il se dépêche", "Je le contourne par la gauche"], "c": 0, "e": "Devant un passage pour piétons, on cède aux piétons engagés ou sur le point de s'engager.", "svg_sc": {"env": "village", "seed": 27, "centre": null, "objs": [{"t": "zebra", "Z1": 8, "Z2": 10.5}, {"t": "person", "X": 1.0, "Z": 9.2, "walk": true, "col": "#e0407f"}, {"t": "sign", "X": 3.6, "Z": 12, "id": "c20a"}]}}, {"t": "Passage à niveau", "q": "Les feux rouges clignotent au passage à niveau et la barrière est baissée. Que fais-tu ?", "o": ["Je m'arrête et j'attends que la barrière se relève", "Je passe vite avant le train", "Je contourne la barrière", "Je passe si je ne vois pas de train"], "c": 0, "e": "Aux passages à niveau, des feux rouges clignotants signifient l'arrêt.", "svg_sc": {"env": "country", "seed": 23, "centre": null, "objs": [{"t": "rails", "Z": 12}, {"t": "barrier", "Z": 11, "down": true}]}}, {"t": "Cycliste hors agglomération", "q": "Hors agglomération, tu veux dépasser un cycliste. Quel écart latéral dois-tu laisser au minimum ?", "o": ["1,5 mètre", "30 centimètres", "50 centimètres", "Aucun : il doit se pousser"], "c": 0, "e": "Pour dépasser un cycliste, il faut au moins 1,5 m d'écart hors agglomération, et 1 m en agglomération.", "svg_sc": {"env": "country", "seed": 34, "centre": null, "objs": [{"t": "cyclist", "X": 2.3, "Z": 10}, {"t": "car", "X": -1.5, "Z": 30, "col": "#2d6cdf", "front": true}]}}, {"t": "Zone 30", "q": "Tu entres dans une zone 30 près d'une école. Quelle est la vitesse maximale ?", "o": ["30 km/h", "50 km/h", "20 km/h", "La limite générale de la route"], "c": 0, "e": "En zone 30 (écoles, quartiers), la vitesse maximale est de 30 km/h. Autour des écoles, des enfants peuvent traverser sans prévenir.", "svg_sc": {"env": "village", "seed": 14, "centre": null, "objs": [{"t": "sign", "X": 3.7, "Z": 9, "id": "b30"}, {"t": "sign", "X": -3.7, "Z": 14, "id": "a13a"}, {"t": "person", "X": 3.3, "Z": 16, "col": "#facc15"}, {"t": "person", "X": 3.8, "Z": 17, "col": "#60a5fa"}]}}, {"t": "Feu rouge et téléphone", "q": "Tu es arrêté à un feu rouge. Peux-tu prendre ton téléphone en main ?", "o": ["Non : à un feu rouge, on reste « en conduite »", "Oui, la voiture est à l'arrêt", "Oui, seulement pour lire un message", "Oui, si le feu dure longtemps"], "c": 0, "e": "Tenir un téléphone en main en conduisant est interdit, y compris à un feu rouge : on reste « en conduite ».", "svg_sc": {"env": "village", "seed": 29, "centre": null, "objs": [{"t": "light", "X": 3.8, "Z": 13, "st": "red"}, {"t": "stop", "Z": 9}]}}, {"t": "Ligne continue", "q": "Une ligne continue sépare les sens et un camion roule lentement devant toi. Peux-tu le dépasser ?", "o": ["Non : on ne franchit pas une ligne continue", "Oui, si personne n'arrive", "Oui, en klaxonnant", "Oui, si le camion est très lent"], "c": 0, "e": "Une ligne continue ne se franchit pas. Une ligne discontinue est franchissable si la manœuvre est sans danger.", "svg_sc": {"env": "country", "seed": 21, "centre": "wsolid", "objs": [{"t": "bus", "X": 1.5, "Z": 16}]}}];
+const app=document.getElementById("app");let order=[...S.keys()].sort(()=>Math.random()-.5),i=0,score=0;
+function draw(){
+ if(i>=order.length){const b=store.get("beSimBest",0);if(score>b)store.set("beSimBest",score);app.innerHTML='<div class="g-panel"><div class="g-end"><h2>'+score+' / '+order.length+'</h2><p>Meilleur : '+Math.max(b,score)+'</p><button class="button primary" id="again" type="button">Rejouer</button></div></div>';document.getElementById("again").onclick=()=>{order.sort(()=>Math.random()-.5);i=0;score=0;draw()};return;}
+ const s=S[order[i]];const idx=[0,1,2,3].sort(()=>Math.random()-.5);
+ app.innerHTML='<div class="g-panel"><div class="g-hud"><span>Situation '+(i+1)+' / '+order.length+' · '+s.t+'</span><span>Score : <strong>'+score+'</strong></span></div><div class="sim-scene" id="sc"></div><p class="tf-q"></p><div class="ser-opts" id="o"></div><p class="g-fb" id="fb"></p></div>';
+ document.getElementById("sc").innerHTML=beScene(s.svg_sc);app.querySelector(".tf-q").textContent=s.q;
+ const o=document.getElementById("o");
+ idx.forEach(k=>{const b=document.createElement("button");b.type="button";b.className="g-opt";b.textContent=s.o[k];
+  b.onclick=()=>{o.querySelectorAll("button").forEach((x,j)=>{x.disabled=true;if(idx[j]===s.c)x.classList.add("correct")});const ok=k===s.c;if(ok)score++;else b.classList.add("wrong");
+   const fb=document.getElementById("fb");fb.textContent=(ok?"✅ Exact. ":"❌ Pas tout à fait. ")+s.e;fb.insertAdjacentHTML("beforeend",'<br><button class="button primary" id="nx" type="button">Suivant</button>');document.getElementById("nx").onclick=()=>{i++;draw()};};o.appendChild(b);});}
+draw();
+</script>
+  </body>
+</html>
