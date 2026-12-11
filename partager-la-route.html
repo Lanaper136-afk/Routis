@@ -256,6 +256,7 @@ try{var c=JSON.parse(localStorage.getItem('routis_consent')||'null');if(c&&c.v==
     </header>
     <dialog id="auth-dialog" class="auth-dialog">
       <div class="auth-dialog-inner">
+        <form method="dialog" class="auth-x-row"><button type="submit" class="auth-x" aria-label="Fermer" title="Fermer">✕</button></form>
         <div id="auth-logged-out">
           <div class="auth-tabs" role="tablist" aria-label="Authentification">
             <button type="button" class="auth-tab active" data-mode="login" data-i18n="auth_tab_login">Connexion</button>
