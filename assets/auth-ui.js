@@ -223,6 +223,13 @@
     var authButton = $("auth-button");
     if (authButton) authButton.addEventListener("click", openDialog);
 
+    var dlg = $("auth-dialog");
+    if (dlg) dlg.addEventListener("click", function (e) {
+      // clic sur le fond (backdrop) : fermer
+      var r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog();
+    });
+
     var form = $("auth-form");
     if (form) form.addEventListener("submit", handleSubmit);
 

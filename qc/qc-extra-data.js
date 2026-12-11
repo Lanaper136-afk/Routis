@@ -471,44 +471,31 @@ qcQuestions.push(...[
 {
 "id": "qcx37",
 "theme": "urgence",
-"question": "Un véhicule d'urgence arrive derrière toi avec gyrophare et sirène. Que dois-tu faire ?",
+"question": "Un véhicule d'urgence est immobilisé sur le bord de la route avec ses feux. Que dois-tu faire ?",
 "options": [
-"Freiner en pleine voie sans me ranger",
-"Continuer à rouler au milieu",
-"Accélérer",
-"Me ranger à droite et m'immobiliser"
+"Klaxonner",
+"T'arrêter pour regarder",
+"Passer à pleine vitesse",
+"Ralentir et, si possible, changer de voie pour t'éloigner"
 ],
 "correctIndex": 3,
-"explanation": "Cède le passage : range-toi à droite aussi près que possible du bord et immobilise-toi jusqu'à ce que le véhicule soit passé."
+"explanation": "Réduis ta vitesse et, si c'est possible et sans danger, déplace-toi dans une autre voie pour laisser un espace aux intervenants."
 },
 {
 "id": "qcx38",
 "theme": "urgence",
-"question": "Un véhicule d'urgence est immobilisé sur le bord de la route avec ses feux. Que dois-tu faire ?",
-"options": [
-"Klaxonner",
-"Ralentir et, si possible, changer de voie pour t'éloigner",
-"T'arrêter pour regarder",
-"Passer à pleine vitesse"
-],
-"correctIndex": 1,
-"explanation": "Réduis ta vitesse et, si c'est possible et sans danger, déplace-toi dans une autre voie pour laisser un espace aux intervenants."
-},
-{
-"id": "qcx39",
-"theme": "urgence",
 "question": "Tu es impliqué dans un accident. Que dois-tu faire ?",
 "options": [
+"Attendre sans rien faire",
 "Rester sur les lieux, protéger la zone et porter secours",
 "Déplacer les blessés immédiatement",
-"Quitter les lieux",
-"Attendre sans rien faire"
+"Quitter les lieux"
 ],
-"correctIndex": 0,
+"correctIndex": 1,
 "explanation": "Reste sur place, protège les lieux, appelle le 911 s'il y a des blessés et porte secours sans mettre ta vie en danger."
 },
 {
-"id": "qcx40",
+"id": "qcx39",
 "theme": "urgence",
 "question": "Quel numéro appelles-tu en cas d'urgence au Québec ?",
 "options": [
@@ -521,85 +508,85 @@ qcQuestions.push(...[
 "explanation": "Le 911 est le numéro d'urgence pour la police, les pompiers et les ambulances."
 },
 {
-"id": "qcx41",
+"id": "qcx40",
 "theme": "panneaux",
 "question": "Que doit faire un conducteur devant un panneau de zone scolaire ?",
 "options": [
+"Ralentir et être très attentif aux enfants",
 "Klaxonner",
 "Accélérer",
-"Ignorer le panneau",
-"Ralentir et être très attentif aux enfants"
+"Ignorer le panneau"
+],
+"correctIndex": 0,
+"explanation": "Les enfants peuvent surgir de façon imprévisible. Ralentis, respecte la limite affichée et sois attentif."
+},
+{
+"id": "qcx41",
+"theme": "panneaux",
+"question": "Que signifie un panneau orange en losange ?",
+"options": [
+"Une zone scolaire",
+"Un danger permanent",
+"La fin d'une route prioritaire",
+"Des travaux : sois prudent et ralentis"
 ],
 "correctIndex": 3,
-"explanation": "Les enfants peuvent surgir de façon imprévisible. Ralentis, respecte la limite affichée et sois attentif."
+"explanation": "L'orange signale des travaux. Les amendes de vitesse y sont doublées."
 },
 {
 "id": "qcx42",
 "theme": "panneaux",
-"question": "Que signifie un panneau orange en losange ?",
-"options": [
-"Des travaux : sois prudent et ralentis",
-"Un danger permanent",
-"La fin d'une route prioritaire",
-"Une zone scolaire"
-],
-"correctIndex": 0,
-"explanation": "L'orange signale des travaux. Les amendes de vitesse y sont doublées."
-},
-{
-"id": "qcx43",
-"theme": "panneaux",
 "question": "Une croix blanche en X (croix de Saint-André) annonce…",
 "options": [
 "Un passage à niveau",
-"Une zone de travaux",
 "Un arrêt",
+"Une zone de travaux",
 "Un hôpital"
 ],
 "correctIndex": 0,
 "explanation": "La croix de Saint-André signale un passage à niveau (voie ferrée). Prépare-toi à t'arrêter si un train approche."
 },
 {
-"id": "qcx44",
+"id": "qcx43",
 "theme": "panneaux",
 "question": "Les feux rouges clignotent à un passage à niveau. Que dois-tu faire ?",
 "options": [
-"Passer vite",
-"Contourner la barrière",
+"M'arrêter et attendre que la voie soit libre",
 "Klaxonner pour avertir le train",
-"M'arrêter et attendre que la voie soit libre"
+"Passer vite",
+"Contourner la barrière"
+],
+"correctIndex": 0,
+"explanation": "Arrête-toi avant la barrière ou avant le passage, et ne repars que lorsque les feux sont éteints et que la voie est libre."
+},
+{
+"id": "qcx44",
+"theme": "panneaux",
+"question": "Que signifie un panneau « Sens unique » avec une flèche blanche sur fond noir ?",
+"options": [
+"On peut circuler dans les deux sens",
+"La rue est fermée",
+"Il faut tourner à droite",
+"On ne peut circuler que dans le sens de la flèche"
 ],
 "correctIndex": 3,
-"explanation": "Arrête-toi avant la barrière ou avant le passage, et ne repars que lorsque les feux sont éteints et que la voie est libre."
+"explanation": "Un sens unique n'est permis que dans la direction de la flèche."
 },
 {
 "id": "qcx45",
 "theme": "panneaux",
-"question": "Que signifie un panneau « Sens unique » avec une flèche blanche sur fond noir ?",
-"options": [
-"On ne peut circuler que dans le sens de la flèche",
-"On peut circuler dans les deux sens",
-"La rue est fermée",
-"Il faut tourner à droite"
-],
-"correctIndex": 0,
-"explanation": "Un sens unique n'est permis que dans la direction de la flèche."
-},
-{
-"id": "qcx46",
-"theme": "panneaux",
 "question": "Que signifie un cercle rouge avec une barre diagonale devant un pictogramme ?",
 "options": [
-"Une obligation",
-"Un service",
 "Une interdiction",
-"Un danger"
+"Une obligation",
+"Un danger",
+"Un service"
 ],
-"correctIndex": 2,
+"correctIndex": 0,
 "explanation": "Le cercle rouge barré interdit ce que montre le pictogramme (par exemple, tourner à gauche)."
 },
 {
-"id": "qcx47",
+"id": "qcx46",
 "theme": "vitesse",
 "question": "À quelle vitesse maximale peut-on rouler dans un secteur résidentiel sans panneau ?",
 "options": [
@@ -612,59 +599,59 @@ qcQuestions.push(...[
 "explanation": "En agglomération, sans panneau, la limite par défaut est de 50 km/h. Les municipalités peuvent l'abaisser."
 },
 {
-"id": "qcx48",
+"id": "qcx47",
 "theme": "vitesse",
 "question": "Pourquoi doit-on ajuster sa vitesse aux conditions de la route ?",
 "options": [
-"Parce que la limite affichée n'est valable que dans de bonnes conditions",
-"Pour économiser l'essence uniquement",
 "Parce que la loi l'oublie",
-"Ce n'est pas nécessaire"
+"Ce n'est pas nécessaire",
+"Parce que la limite affichée n'est valable que dans de bonnes conditions",
+"Pour économiser l'essence uniquement"
 ],
-"correctIndex": 0,
+"correctIndex": 2,
 "explanation": "La limite affichée est un maximum dans de bonnes conditions. Pluie, neige, brouillard et glace imposent de ralentir."
 },
 {
-"id": "qcx49",
+"id": "qcx48",
 "theme": "permis",
 "question": "Quel document faut-il avoir avec soi en conduisant ?",
 "options": [
 "Le permis de conduire valide",
-"Rien",
 "Son acte de naissance",
-"Son passeport"
+"Son passeport",
+"Rien"
 ],
 "correctIndex": 0,
 "explanation": "Tu dois toujours avoir ton permis de conduire valide avec toi quand tu conduis."
 },
 {
-"id": "qcx50",
+"id": "qcx49",
 "theme": "permis",
 "question": "Que signifie la classe 5 d'un permis de conduire ?",
 "options": [
+"On peut conduire un véhicule de promenade",
 "On peut conduire une moto",
-"On peut conduire un autobus",
 "On peut conduire un camion lourd",
-"On peut conduire un véhicule de promenade"
+"On peut conduire un autobus"
 ],
-"correctIndex": 3,
+"correctIndex": 0,
 "explanation": "Le permis de classe 5 permet de conduire une voiture, une camionnette ou un VUS de promenade."
 },
 {
-"id": "qcx51",
+"id": "qcx50",
 "theme": "alcool",
 "question": "Quel effet l'alcool a-t-il sur la conduite ?",
 "options": [
-"Il rend plus prudent",
-"Il améliore la concentration",
 "Il n'a aucun effet",
+"Il améliore la concentration",
+"Il rend plus prudent",
 "Il ralentit les réflexes et diminue la vigilance"
 ],
 "correctIndex": 3,
 "explanation": "Même en petite quantité, l'alcool réduit la vigilance, ralentit les réflexes et fausse l'évaluation des distances."
 },
 {
-"id": "qcx52",
+"id": "qcx51",
 "theme": "cellulaire",
 "question": "Peux-tu utiliser ton téléphone en main dans une file d'attente à un feu rouge ?",
 "options": [
@@ -677,510 +664,510 @@ qcQuestions.push(...[
 "explanation": "Tenir un appareil électronique en main au volant est interdit, même à un feu rouge."
 },
 {
-"id": "qcx53",
+"id": "qcx52",
 "theme": "urgence",
 "question": "Un véhicule d'urgence arrive derrière toi avec gyrophare et sirène. Que dois-tu faire ?",
 "options": [
-"Accélérer pour dégager la voie",
 "Continuer à vitesse normale",
-"Ralentir, te ranger le plus à droite possible et t'arrêter au besoin",
-"T'arrêter au milieu de la voie"
+"Accélérer pour dégager la voie",
+"T'arrêter au milieu de la voie",
+"Ralentir, te ranger le plus à droite possible et t'arrêter au besoin"
+],
+"correctIndex": 3,
+"explanation": "Tu dois céder le passage : ralentis, range-toi à droite et arrête-toi si nécessaire."
+},
+{
+"id": "qcx53",
+"theme": "urgence",
+"question": "Un véhicule d'urgence est arrêté sur l'accotement avec ses feux clignotants. Que dois-tu faire ?",
+"options": [
+"Klaxonner pour le saluer",
+"Rouler à la même vitesse près de lui",
+"Ralentir et, si possible, changer de voie pour t'éloigner",
+"T'arrêter derrière lui"
 ],
 "correctIndex": 2,
-"explanation": "Tu dois céder le passage : ralentis, range-toi à droite et arrête-toi si nécessaire."
+"explanation": "C'est le corridor de sécurité : ralentis et éloigne-toi du véhicule arrêté, en changeant de voie si tu peux le faire en sécurité."
 },
 {
 "id": "qcx54",
 "theme": "urgence",
-"question": "Un véhicule d'urgence est arrêté sur l'accotement avec ses feux clignotants. Que dois-tu faire ?",
+"question": "Que risque un conducteur qui ne respecte pas le corridor de sécurité ?",
 "options": [
-"Rouler à la même vitesse près de lui",
-"Ralentir et, si possible, changer de voie pour t'éloigner",
-"Klaxonner pour le saluer",
-"T'arrêter derrière lui"
+"Une amende sans point d'inaptitude",
+"Une amende de 200 $ à 300 $ et 4 points d'inaptitude",
+"Un simple avertissement",
+"Seulement 1 point d'inaptitude"
 ],
 "correctIndex": 1,
-"explanation": "C'est le corridor de sécurité : ralentis et éloigne-toi du véhicule arrêté, en changeant de voie si tu peux le faire en sécurité."
+"explanation": "Le non-respect du corridor de sécurité entraîne une amende de 200 $ à 300 $ et 4 points d'inaptitude."
 },
 {
 "id": "qcx55",
 "theme": "urgence",
-"question": "Que risque un conducteur qui ne respecte pas le corridor de sécurité ?",
+"question": "Quels véhicules arrêtés avec leurs feux clignotants déclenchent le corridor de sécurité ?",
 "options": [
-"Un simple avertissement",
-"Une amende sans point d'inaptitude",
-"Seulement 1 point d'inaptitude",
-"Une amende de 200 $ à 300 $ et 4 points d'inaptitude"
+"Seulement les ambulances",
+"Seulement les voitures de police",
+"Tous les véhicules en panne sans exception",
+"Véhicules d'urgence, dépanneuses et véhicules munis d'une flèche jaune clignotante"
 ],
 "correctIndex": 3,
-"explanation": "Le non-respect du corridor de sécurité entraîne une amende de 200 $ à 300 $ et 4 points d'inaptitude."
+"explanation": "Le corridor vise les véhicules d'urgence, les dépanneuses et les véhicules de surveillance ou munis d'une flèche jaune."
 },
 {
 "id": "qcx56",
 "theme": "urgence",
-"question": "Quels véhicules arrêtés avec leurs feux clignotants déclenchent le corridor de sécurité ?",
+"question": "Un véhicule d'urgence est arrêté dans ta voie avec ses feux allumés. Que fais-tu ?",
 "options": [
-"Seulement les voitures de police",
-"Tous les véhicules en panne sans exception",
-"Véhicules d'urgence, dépanneuses et véhicules munis d'une flèche jaune clignotante",
-"Seulement les ambulances"
+"Klaxonner pour qu'il se déplace",
+"Rouler sur l'accotement à vitesse normale",
+"Ralentir, changer de voie si c'est sécuritaire (en utilisant la voie opposée si elle est libre), sinon t'arrêter",
+"Le dépasser sans ralentir"
 ],
 "correctIndex": 2,
-"explanation": "Le corridor vise les véhicules d'urgence, les dépanneuses et les véhicules de surveillance ou munis d'une flèche jaune."
+"explanation": "Ralentis, change de voie si tu le peux sans danger. Tu peux utiliser la voie opposée si elle est libre; au besoin, arrête-toi."
 },
 {
 "id": "qcx57",
 "theme": "urgence",
-"question": "Un véhicule d'urgence est arrêté dans ta voie avec ses feux allumés. Que fais-tu ?",
+"question": "Ton véhicule est en panne sur la route. Que peux-tu faire pour avertir les autres conducteurs ?",
 "options": [
-"Le dépasser sans ralentir",
-"Rouler sur l'accotement à vitesse normale",
-"Klaxonner pour qu'il se déplace",
-"Ralentir, changer de voie si c'est sécuritaire (en utilisant la voie opposée si elle est libre), sinon t'arrêter"
+"Éteindre tous les feux",
+"Klaxonner sans arrêt",
+"Rester au milieu de la voie sans rien allumer",
+"Allumer les feux de détresse et placer des signaux d'avertissement"
 ],
 "correctIndex": 3,
-"explanation": "Ralentis, change de voie si tu le peux sans danger. Tu peux utiliser la voie opposée si elle est libre; au besoin, arrête-toi."
+"explanation": "Les feux de détresse et les signaux d'avertissement préviennent les autres usagers d'un danger."
 },
 {
 "id": "qcx58",
-"theme": "urgence",
-"question": "Ton véhicule est en panne sur la route. Que peux-tu faire pour avertir les autres conducteurs ?",
+"theme": "pietons",
+"question": "Que signifie la silhouette blanche fixe d'un feu pour piétons ?",
 "options": [
-"Allumer les feux de détresse et placer des signaux d'avertissement",
-"Éteindre tous les feux",
-"Klaxonner sans arrêt",
-"Rester au milieu de la voie sans rien allumer"
+"Le piéton peut traverser",
+"Le piéton doit s'arrêter",
+"Le feu va passer au rouge pour les voitures dans 1 seconde",
+"La traversée est interdite en diagonale seulement"
 ],
 "correctIndex": 0,
-"explanation": "Les feux de détresse et les signaux d'avertissement préviennent les autres usagers d'un danger."
+"explanation": "La silhouette blanche fixe autorise le piéton à traverser dans le passage prévu."
 },
 {
 "id": "qcx59",
 "theme": "pietons",
-"question": "Que signifie la silhouette blanche fixe d'un feu pour piétons ?",
-"options": [
-"La traversée est interdite en diagonale seulement",
-"Le piéton peut traverser",
-"Le feu va passer au rouge pour les voitures dans 1 seconde",
-"Le piéton doit s'arrêter"
-],
-"correctIndex": 1,
-"explanation": "La silhouette blanche fixe autorise le piéton à traverser dans le passage prévu."
-},
-{
-"id": "qcx60",
-"theme": "pietons",
 "question": "Que signifie la main orange fixe pour un piéton ?",
 "options": [
-"Il peut traverser en diagonale",
+"Il doit traverser vite",
 "Il est interdit de s'engager sur la chaussée",
-"Il peut traverser en courant",
-"Il doit traverser vite"
+"Il peut traverser en diagonale",
+"Il peut traverser en courant"
 ],
 "correctIndex": 1,
 "explanation": "Avec la main orange fixe, le piéton ne doit pas s'engager sur la chaussée et attend la prochaine silhouette blanche."
 },
 {
-"id": "qcx61",
+"id": "qcx60",
 "theme": "pietons",
 "question": "Une main orange clignote seule (sans décompte) et un piéton a déjà commencé à traverser. Que doit-il faire ?",
 "options": [
-"Accélérer pour terminer la traversée",
 "Rester sur place",
+"Accélérer pour terminer la traversée",
 "S'arrêter au milieu de la rue",
 "Retourner au point de départ"
 ],
-"correctIndex": 0,
+"correctIndex": 1,
 "explanation": "Le piéton déjà engagé doit accélérer; celui qui n'a pas commencé ne doit pas s'engager."
+},
+{
+"id": "qcx61",
+"theme": "pietons",
+"question": "Comment un piéton doit-il traverser une rue à un feu ?",
+"options": [
+"De façon perpendiculaire à la chaussée",
+"En courant derrière une voiture",
+"En diagonale, pour aller plus vite",
+"N'importe où"
+],
+"correctIndex": 0,
+"explanation": "La traversée se fait perpendiculairement, sauf si un agent de la paix, un brigadier scolaire ou la signalisation permet autrement."
 },
 {
 "id": "qcx62",
 "theme": "pietons",
-"question": "Comment un piéton doit-il traverser une rue à un feu ?",
+"question": "À une intersection sans feu pour piétons mais avec des feux de circulation, un piéton traverse au feu vert. Qui a la priorité ?",
 "options": [
-"En diagonale, pour aller plus vite",
-"En courant derrière une voiture",
-"De façon perpendiculaire à la chaussée",
-"N'importe où"
+"Le conducteur qui tourne",
+"Celui qui klaxonne",
+"Le piéton",
+"Le véhicule le plus rapide"
 ],
 "correctIndex": 2,
-"explanation": "La traversée se fait perpendiculairement, sauf si un agent de la paix, un brigadier scolaire ou la signalisation permet autrement."
+"explanation": "En l'absence de feu pour piétons, le piéton a la priorité au feu vert."
 },
 {
 "id": "qcx63",
-"theme": "pietons",
-"question": "À une intersection sans feu pour piétons mais avec des feux de circulation, un piéton traverse au feu vert. Qui a la priorité ?",
+"theme": "priorites",
+"question": "Où peut-on tourner à droite au feu rouge au Québec ?",
 "options": [
-"Le piéton",
-"Le conducteur qui tourne",
-"Le véhicule le plus rapide",
-"Celui qui klaxonne"
+"Partout où ce n'est pas interdit, après un arrêt complet, sauf sur l'île de Montréal",
+"Seulement la nuit",
+"Seulement sur l'autoroute",
+"Jamais, nulle part au Québec"
 ],
 "correctIndex": 0,
-"explanation": "En l'absence de feu pour piétons, le piéton a la priorité au feu vert."
+"explanation": "Après un arrêt complet et en cédant le passage, le virage à droite au feu rouge est permis sauf sur l'île de Montréal ou si un panneau l'interdit."
 },
 {
 "id": "qcx64",
 "theme": "priorites",
-"question": "Où peut-on tourner à droite au feu rouge au Québec ?",
-"options": [
-"Seulement la nuit",
-"Jamais, nulle part au Québec",
-"Partout où ce n'est pas interdit, après un arrêt complet, sauf sur l'île de Montréal",
-"Seulement sur l'autoroute"
-],
-"correctIndex": 2,
-"explanation": "Après un arrêt complet et en cédant le passage, le virage à droite au feu rouge est permis sauf sur l'île de Montréal ou si un panneau l'interdit."
-},
-{
-"id": "qcx65",
-"theme": "priorites",
 "question": "Avant de tourner à droite au feu rouge, que dois-tu faire ?",
 "options": [
 "Ralentir seulement",
-"Klaxonner",
 "Passer rapidement avant les autres",
-"T'arrêter complètement et céder le passage aux piétons et aux véhicules"
+"T'arrêter complètement et céder le passage aux piétons et aux véhicules",
+"Klaxonner"
+],
+"correctIndex": 2,
+"explanation": "Il faut s'immobiliser, puis céder le passage aux piétons et aux véhicules avant de tourner."
+},
+{
+"id": "qcx65",
+"theme": "stationnement",
+"question": "À quelle distance minimale d'une borne-fontaine est-il interdit de s'arrêter ou de stationner ?",
+"options": [
+"1 mètre",
+"10 mètres",
+"30 centimètres",
+"3 mètres"
 ],
 "correctIndex": 3,
-"explanation": "Il faut s'immobiliser, puis céder le passage aux piétons et aux véhicules avant de tourner."
+"explanation": "Il est interdit de s'immobiliser à moins de 3 mètres d'une borne-fontaine."
 },
 {
 "id": "qcx66",
 "theme": "stationnement",
-"question": "À quelle distance minimale d'une borne-fontaine est-il interdit de s'arrêter ou de stationner ?",
+"question": "Où est-il interdit de stationner ou de s'arrêter ?",
 "options": [
-"30 centimètres",
-"3 mètres",
-"1 mètre",
-"10 mètres"
+"Dans une case marquée au sol",
+"Sur un trottoir, dans une intersection et sur un passage pour piétons",
+"Sur le côté droit d'une rue résidentielle sans panneau",
+"Devant un commerce sans panneau"
 ],
 "correctIndex": 1,
-"explanation": "Il est interdit de s'immobiliser à moins de 3 mètres d'une borne-fontaine."
+"explanation": "L'arrêt et le stationnement sont interdits notamment sur les trottoirs, dans les intersections et sur les passages pour piétons."
 },
 {
 "id": "qcx67",
 "theme": "stationnement",
-"question": "Où est-il interdit de stationner ou de s'arrêter ?",
+"question": "À quelle distance maximale du bord de la chaussée dois-tu stationner ?",
 "options": [
-"Sur un trottoir, dans une intersection et sur un passage pour piétons",
-"Dans une case marquée au sol",
-"Devant un commerce sans panneau",
-"Sur le côté droit d'une rue résidentielle sans panneau"
+"30 centimètres",
+"2 mètres",
+"50 centimètres",
+"1 mètre"
 ],
 "correctIndex": 0,
-"explanation": "L'arrêt et le stationnement sont interdits notamment sur les trottoirs, dans les intersections et sur les passages pour piétons."
+"explanation": "Stationne-toi à au plus 30 cm de la bordure, dans le sens de la circulation."
 },
 {
 "id": "qcx68",
 "theme": "stationnement",
-"question": "À quelle distance maximale du bord de la chaussée dois-tu stationner ?",
-"options": [
-"1 mètre",
-"30 centimètres",
-"2 mètres",
-"50 centimètres"
-],
-"correctIndex": 1,
-"explanation": "Stationne-toi à au plus 30 cm de la bordure, dans le sens de la circulation."
-},
-{
-"id": "qcx69",
-"theme": "stationnement",
 "question": "Dans quel sens stationnes-tu sur une rue à deux sens (sans panneau contraire) ?",
 "options": [
-"En angle sur la chaussée",
-"N'importe comment",
+"À contresens",
 "Dans le sens de la circulation",
-"À contresens"
+"N'importe comment",
+"En angle sur la chaussée"
 ],
-"correctIndex": 2,
+"correctIndex": 1,
 "explanation": "Le véhicule doit être stationné dans le sens de la circulation."
 },
 {
-"id": "qcx70",
+"id": "qcx69",
 "theme": "stationnement",
 "question": "Tu stationnes dans une pente. Que fais-tu ?",
 "options": [
 "Ne rien faire de spécial",
 "Laisser le véhicule en vitesse neutre",
-"Laisser les roues droites",
-"Serrer le frein de stationnement et tourner les roues vers la bordure"
+"Serrer le frein de stationnement et tourner les roues vers la bordure",
+"Laisser les roues droites"
+],
+"correctIndex": 2,
+"explanation": "Dans une pente, le frein de stationnement est serré et les roues sont tournées pour que le véhicule ne roule pas sur la chaussée."
+},
+{
+"id": "qcx70",
+"theme": "stationnement",
+"question": "Peut-on s'arrêter sur la chaussée d'une route où la limite est de 70 km/h ou plus ?",
+"options": [
+"Oui, pour discuter",
+"Oui, pour consulter une carte",
+"Oui, pour téléphoner",
+"Non, sauf si c'est nécessaire"
 ],
 "correctIndex": 3,
-"explanation": "Dans une pente, le frein de stationnement est serré et les roues sont tournées pour que le véhicule ne roule pas sur la chaussée."
+"explanation": "Sur une route où la limite est de 70 km/h ou plus, on ne s'arrête sur la chaussée que si c'est nécessaire."
 },
 {
 "id": "qcx71",
 "theme": "stationnement",
-"question": "Peut-on s'arrêter sur la chaussée d'une route où la limite est de 70 km/h ou plus ?",
+"question": "Peux-tu t'arrêter sur un pont, dans un tunnel ou sur une bretelle d'autoroute pour attendre quelqu'un ?",
 "options": [
-"Non, sauf si c'est nécessaire",
-"Oui, pour téléphoner",
-"Oui, pour discuter",
-"Oui, pour consulter une carte"
+"Non, c'est interdit",
+"Oui, si tu as tes feux de détresse",
+"Oui, cinq minutes",
+"Oui, la nuit"
 ],
 "correctIndex": 0,
-"explanation": "Sur une route où la limite est de 70 km/h ou plus, on ne s'arrête sur la chaussée que si c'est nécessaire."
+"explanation": "L'arrêt est interdit dans ces zones, sauf en cas de nécessité."
 },
 {
 "id": "qcx72",
-"theme": "stationnement",
-"question": "Peux-tu t'arrêter sur un pont, dans un tunnel ou sur une bretelle d'autoroute pour attendre quelqu'un ?",
+"theme": "ecoles",
+"question": "Quand la limite de vitesse en zone scolaire s'applique-t-elle ?",
 "options": [
-"Oui, la nuit",
-"Non, c'est interdit",
-"Oui, cinq minutes",
-"Oui, si tu as tes feux de détresse"
+"Seulement en juillet",
+"De 7 h à 17 h, du lundi au vendredi, de septembre à juin",
+"Seulement le samedi",
+"Toute la nuit"
 ],
 "correctIndex": 1,
-"explanation": "L'arrêt est interdit dans ces zones, sauf en cas de nécessité."
+"explanation": "En zone scolaire, la limite est de 50 km/h ou moins pendant la période scolaire indiquée (7 h à 17 h en semaine, de septembre à juin)."
 },
 {
 "id": "qcx73",
 "theme": "ecoles",
-"question": "Quand la limite de vitesse en zone scolaire s'applique-t-elle ?",
-"options": [
-"Toute la nuit",
-"Seulement le samedi",
-"Seulement en juillet",
-"De 7 h à 17 h, du lundi au vendredi, de septembre à juin"
-],
-"correctIndex": 3,
-"explanation": "En zone scolaire, la limite est de 50 km/h ou moins pendant la période scolaire indiquée (7 h à 17 h en semaine, de septembre à juin)."
-},
-{
-"id": "qcx74",
-"theme": "ecoles",
 "question": "Quelle est la vitesse maximale dans une zone scolaire pendant la période scolaire ?",
 "options": [
+"70 km/h",
 "60 km/h",
-"50 km/h ou moins",
 "Aucune limite",
-"70 km/h"
+"50 km/h ou moins"
 ],
-"correctIndex": 1,
+"correctIndex": 3,
 "explanation": "En zone scolaire, la vitesse maximale est de 50 km/h ou moins selon la signalisation."
 },
 {
-"id": "qcx75",
+"id": "qcx74",
 "theme": "conditions",
 "question": "Quand dois-tu utiliser tes feux de croisement la nuit ?",
 "options": [
+"Seulement dans les villes",
 "Dans un rayon de 150 m d'un véhicule venant en sens inverse ou que tu suis",
 "Seulement quand il pleut",
-"Jamais",
-"Seulement dans les villes"
+"Jamais"
 ],
-"correctIndex": 0,
+"correctIndex": 1,
 "explanation": "Les feux de route doivent être remplacés par les feux de croisement dans un rayon de 150 m d'un véhicule venant en sens inverse ou que tu suis."
 },
 {
-"id": "qcx76",
+"id": "qcx75",
 "theme": "conditions",
 "question": "Tu es ébloui par les phares d'un véhicule venant en sens inverse. Que fais-tu ?",
 "options": [
 "Regarder vers le bord droit de la chaussée",
 "Accélérer",
-"Fermer les yeux",
-"Fixer les phares"
+"Fixer les phares",
+"Fermer les yeux"
 ],
 "correctIndex": 0,
 "explanation": "Tourne le regard vers le bord droit de la route pour ne pas être ébloui."
 },
 {
-"id": "qcx77",
+"id": "qcx76",
 "theme": "conditions",
 "question": "Toutes les combien d'heures est-il recommandé de faire une pause lors d'un long trajet ?",
 "options": [
-"Toutes les 6 heures",
 "Toutes les 2 heures",
 "Jamais",
-"Une fois par jour"
+"Une fois par jour",
+"Toutes les 6 heures"
 ],
-"correctIndex": 1,
+"correctIndex": 0,
 "explanation": "Il est recommandé de faire une pause au moins toutes les 2 heures pour combattre la fatigue."
 },
 {
-"id": "qcx78",
+"id": "qcx77",
 "theme": "conditions",
 "question": "Tu sens la fatigue au volant. Quelle est la meilleure solution ?",
 "options": [
-"Boire un café et continuer sans pause",
+"Ouvrir la radio plus fort",
 "T'arrêter dans un endroit sûr et faire une courte sieste de 20 à 30 minutes",
-"Rouler plus vite pour arriver",
-"Ouvrir la radio plus fort"
+"Boire un café et continuer sans pause",
+"Rouler plus vite pour arriver"
 ],
 "correctIndex": 1,
 "explanation": "La somnolence est dangereuse. Arrête-toi et dors 20 à 30 minutes."
 },
 {
-"id": "qcx79",
+"id": "qcx78",
 "theme": "conditions",
 "question": "Pourquoi éviter d'allumer les lumières intérieures la nuit en conduisant ?",
 "options": [
-"Elles sont illégales",
-"Elles reflètent sur les vitres et gênent la vision",
 "Elles éblouissent les passants",
+"Elles reflètent sur les vitres et gênent la vision",
+"Elles sont illégales",
 "Elles usent la batterie"
 ],
 "correctIndex": 1,
 "explanation": "Les lumières intérieures éclairent la vitre et nuisent à la vision de la route."
 },
 {
-"id": "qcx80",
+"id": "qcx79",
 "theme": "conditions",
 "question": "Que fais-tu quand la visibilité est réduite par le brouillard ?",
 "options": [
 "Éteindre les phares",
 "Ralentir et utiliser les feux de croisement",
-"Utiliser les feux de route",
-"Rouler à la limite de vitesse"
+"Rouler à la limite de vitesse",
+"Utiliser les feux de route"
 ],
 "correctIndex": 1,
 "explanation": "En brouillard, les feux de route éblouissent. Ralentis et utilise les feux de croisement."
 },
 {
-"id": "qcx81",
+"id": "qcx80",
 "theme": "depassement",
 "question": "Peut-on dépasser un véhicule dans une zone de travaux ?",
 "options": [
+"Jamais, même sans danger",
 "Seulement si la signalisation et la visibilité le permettent",
 "Toujours",
-"Jamais, même sans danger",
 "Seulement la nuit"
 ],
-"correctIndex": 0,
+"correctIndex": 1,
 "explanation": "Respecte la signalisation temporaire et ne dépasse que si c'est permis et sécuritaire."
 },
 {
-"id": "qcx82",
+"id": "qcx81",
 "theme": "depassement",
 "question": "Que signifie une ligne continue jaune de ton côté du centre de la chaussée ?",
 "options": [
 "Il est interdit de dépasser",
-"Voie réservée aux autobus",
 "Dépassement permis",
-"Voie de covoiturage"
+"Voie de covoiturage",
+"Voie réservée aux autobus"
 ],
 "correctIndex": 0,
 "explanation": "Une ligne continue du côté de ta voie interdit le dépassement."
 },
 {
-"id": "qcx83",
+"id": "qcx82",
 "theme": "cyclistes",
 "question": "Quelle distance dois-tu laisser en dépassant un cycliste sur une route où la limite est de 50 km/h ou moins ?",
 "options": [
+"1 mètre",
 "3 mètres",
-"10 centimètres",
 "30 centimètres",
-"1 mètre"
+"10 centimètres"
+],
+"correctIndex": 0,
+"explanation": "Une distance minimale de 1 m est exigée pour dépasser un cycliste à 50 km/h ou moins, et 1,5 m si la limite est plus élevée."
+},
+{
+"id": "qcx83",
+"theme": "cyclistes",
+"question": "Quelle distance dois-tu laisser en dépassant un cycliste sur une route où la limite est de plus de 50 km/h ?",
+"options": [
+"30 centimètres",
+"50 centimètres",
+"1 mètre",
+"1,5 mètre"
 ],
 "correctIndex": 3,
-"explanation": "Une distance minimale de 1 m est exigée pour dépasser un cycliste à 50 km/h ou moins, et 1,5 m si la limite est plus élevée."
+"explanation": "Au-dessus de 50 km/h, la distance minimale est de 1,5 m."
 },
 {
 "id": "qcx84",
 "theme": "cyclistes",
-"question": "Quelle distance dois-tu laisser en dépassant un cycliste sur une route où la limite est de plus de 50 km/h ?",
-"options": [
-"50 centimètres",
-"1 mètre",
-"1,5 mètre",
-"30 centimètres"
-],
-"correctIndex": 2,
-"explanation": "Au-dessus de 50 km/h, la distance minimale est de 1,5 m."
-},
-{
-"id": "qcx85",
-"theme": "cyclistes",
 "question": "Avant d'ouvrir ta portière après avoir stationné, que dois-tu faire ?",
 "options": [
 "Ouvrir sans regarder",
-"Faire signe avec ton bras",
+"Ouvrir rapidement",
 "Vérifier derrière toi, notamment pour les cyclistes",
-"Ouvrir rapidement"
+"Faire signe avec ton bras"
 ],
 "correctIndex": 2,
 "explanation": "Regarde dans le rétroviseur et par-dessus l'épaule pour ne pas heurter un cycliste (emportiérage)."
 },
 {
-"id": "qcx86",
+"id": "qcx85",
 "theme": "autoroute",
 "question": "Que fais-tu pour t'insérer sur l'autoroute depuis une bretelle ?",
 "options": [
-"Accélérer pour t'ajuster à la vitesse de la circulation, puis t'insérer",
-"T'arrêter au bout de la bretelle",
 "Rouler lentement",
-"Forcer le passage"
+"Forcer le passage",
+"Accélérer pour t'ajuster à la vitesse de la circulation, puis t'insérer",
+"T'arrêter au bout de la bretelle"
 ],
-"correctIndex": 0,
+"correctIndex": 2,
 "explanation": "Utilise la bretelle d'accélération pour atteindre la vitesse de la circulation, puis insère-toi."
 },
 {
-"id": "qcx87",
+"id": "qcx86",
 "theme": "autoroute",
 "question": "Peut-on s'arrêter sur l'accotement d'une autoroute ?",
 "options": [
-"Pour attendre quelqu'un",
+"Seulement en cas d'urgence ou de panne",
 "Pour parler au téléphone",
-"Pour se reposer sans raison",
-"Seulement en cas d'urgence ou de panne"
+"Pour attendre quelqu'un",
+"Pour se reposer sans raison"
 ],
-"correctIndex": 3,
+"correctIndex": 0,
 "explanation": "L'accotement est réservé aux situations d'urgence."
 },
 {
-"id": "qcx88",
+"id": "qcx87",
 "theme": "giratoire",
 "question": "Dans un carrefour giratoire, qui a la priorité ?",
 "options": [
-"Les véhicules déjà engagés dans le carrefour",
 "Les plus gros véhicules",
 "Ceux qui entrent",
-"Ceux qui klaxonnent"
+"Ceux qui klaxonnent",
+"Les véhicules déjà engagés dans le carrefour"
 ],
-"correctIndex": 0,
+"correctIndex": 3,
 "explanation": "Cède le passage aux véhicules déjà dans le carrefour, qui roulent vers la droite autour de l'îlot."
 },
 {
-"id": "qcx89",
+"id": "qcx88",
 "theme": "ceinture",
 "question": "Une personne sans ceinture de sécurité est interpellée. Qui est responsable ?",
 "options": [
-"Seulement le propriétaire",
 "La personne qui ne l'a pas bouclée, et le conducteur pour les passagers de moins de 16 ans",
 "Seulement le passager",
+"Seulement le propriétaire",
 "Personne"
 ],
-"correctIndex": 1,
+"correctIndex": 0,
 "explanation": "Le conducteur est responsable des passagers de moins de 16 ans. Les autres passagers sont responsables d'eux-mêmes."
 },
 {
-"id": "qcx90",
+"id": "qcx89",
 "theme": "vitesse",
 "question": "Que fais-tu si la limite de vitesse de la route n'est pas indiquée et que tu es en zone rurale ?",
 "options": [
-"Respecter la limite par défaut (90 km/h sur route hors agglomération)",
-"Il n'y a pas de limite",
 "Rouler à 110 km/h",
-"Rouler à 130 km/h"
+"Respecter la limite par défaut (90 km/h sur route hors agglomération)",
+"Rouler à 130 km/h",
+"Il n'y a pas de limite"
 ],
-"correctIndex": 0,
+"correctIndex": 1,
 "explanation": "Sans panneau, la limite est de 90 km/h hors agglomération."
 },
 {
-"id": "qcx91",
+"id": "qcx90",
 "theme": "cellulaire",
 "question": "Que risque un conducteur qui tient son cellulaire en main ?",
 "options": [
-"Rien s'il roule lentement",
 "Une amende et des points d'inaptitude",
 "Seulement un rappel à l'ordre",
-"Un simple avertissement"
+"Un simple avertissement",
+"Rien s'il roule lentement"
 ],
-"correctIndex": 1,
+"correctIndex": 0,
 "explanation": "Tenir un téléphone en main au volant entraîne une amende et des points d'inaptitude."
 }
 ]);

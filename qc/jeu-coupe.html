@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow" />
+    <title>Coupe le bon panneau : jeu gratuit | Routis Québec</title>
+    <meta name="description" content="Jeu gratuit : coupe le bon panneau avant qu'il ne tombe." />
+    <link rel="canonical" href="https://code-route-gratuit-routis.netlify.app/qc/jeu-coupe.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1769e0" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="../assets/qc-course-base.css" />
+    <link rel="stylesheet" href="../assets/qc-site.css" />
+  </head>
+  <body class="uk-site">
+    <header class="topbar">
+      <div class="topbar-start">
+        <a class="brand" href="index.html" aria-label="Accueil Routis Québec">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 200 200" focusable="false"><path d="M154.7 129.1A62 62 0 1 1 141.5 53.9" fill="none" stroke="#fff" stroke-width="29" stroke-linecap="round"/><path d="M155.5 38.3L163.8 74.0L127.4 69.5Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M154.7 129.1A62 62 0 1 1 141.5 53.9" fill="none" stroke="#141a26" stroke-width="22" stroke-linecap="round"/><path d="M155.5 38.3L163.8 74.0L127.4 69.5Z" fill="#141a26" stroke="#141a26" stroke-width="3" stroke-linejoin="round"/><path d="M154.7 129.1A62 62 0 1 1 141.5 53.9" fill="none" stroke="#ffc928" stroke-width="3.6" stroke-dasharray="8 7"/><path d="M82 136V66h26a20.5 20.5 0 0 1 0 41H82M104 107l22 29" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Routis <small style="font-weight:800;opacity:.7">Québec</small></span>
+        </a>
+      </div>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="nav-home" href="index.html" aria-label="Accueil Québec" title="Accueil"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 11.5 12 4l8 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h5v-5h2v5h5v-9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="panneaux.html">Panneaux</a><a href="examens.html">Examens blancs</a><a href="simulations.html">Simulations</a><a href="progression.html">Progression</a><a href="jeux.html" aria-current="page">Jeux</a><a href="fiches.html">Fiches</a><a href="reglages.html">Réglages</a>
+      </nav>
+      <div class="topbar-end"><a class="button secondary" href="reglages.html#pays">Changer de pays</a></div>
+    </header>
+    <main id="top">
+<section class="page-hero"><p class="eyebrow">Jeu</p><h1>Coupe le bon panneau</h1><p>Regarde le nom affiché, puis trace un geste fluide sur le panneau correspondant avant qu'il ne tombe.</p></section><style>
+.game-intro {
+  width: min(720px, calc(100% - 32px));
+  margin: 28px auto 64px;
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.game-intro h2 {
+  margin-bottom: 12px;
+}
+
+.game-intro p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.game-cover {
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+  margin: 22px 0;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(14, 44, 79, 0.24), rgba(12, 20, 32, 0.18)),
+    linear-gradient(135deg, #eaf3ff, #dff8ef 55%, #fff4d6);
+  border: 1px solid var(--line);
+}
+
+.game-cover-road {
+  position: absolute;
+  inset: 68px -24px auto;
+  height: 112px;
+  transform: rotate(-6deg);
+  background: #3f4b58;
+  box-shadow: inset 0 0 0 7px rgba(255, 255, 255, 0.12);
+}
+
+.game-cover-road::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #fff 0 36px, transparent 36px 72px);
+}
+
+.game-cover-sign {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  font-weight: 900;
+  filter: drop-shadow(0 12px 18px rgba(20, 33, 51, 0.22));
+}
+
+.game-cover-stop {
+  left: 9%;
+  top: 34px;
+  color: #fff;
+  background: var(--red);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+.game-cover-danger {
+  right: 12%;
+  top: 26px;
+  color: #111;
+  background: #fff;
+  border: 9px solid var(--red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  padding-top: 24px;
+}
+
+.game-cover-slice {
+  position: absolute;
+  left: 28%;
+  right: 18%;
+  top: 104px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fff, #6fdcff, transparent);
+  box-shadow: 0 0 26px rgba(111, 220, 255, 0.88);
+  transform: rotate(-18deg);
+}
+
+.game-cover > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.game-intro a.button {
+  display: inline-block;
+}
+
+.game-shell[hidden] {
+  display: none;
+}
+
+.game-shell.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100vw;
+  margin: 0;
+  padding: 14px;
+  background: var(--paper);
+}
+
+.game-shell.is-expanded .slice-game {
+  height: calc(100vh - 92px);
+  min-height: calc(100vh - 92px);
+}
+
+.game-title-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.game-title-row h2 {
+  margin-bottom: 0;
+}
+
+.slice-game:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+}
+
+.game-level-badge {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.78em;
+  font-weight: 900;
+}
+
+.game-right-tools {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  gap: 10px;
+}
+
+.fullscreen-btn {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  font-weight: 900;
+}
+
+.fullscreen-btn svg {
+  width: 24px;
+  height: 24px;
+}
+    </style><section class="game-intro" id="game-intro">
+        <h2 data-i18n="game1_title">Coupe le bon panneau</h2>
+        <p data-i18n="game1_desc">Regarde le nom affiché en blanc, puis trace un geste fluide sur le panneau correspondant avant qu'il ne tombe.</p>
+        <div class="game-cover" aria-hidden="true">
+          <div class="game-cover-road"></div>
+          <span class="game-cover-sign game-cover-stop">STOP</span>
+          <span class="game-cover-sign game-cover-danger">!</span>
+          <span class="game-cover-slice"></span>
+        </div>
+        <button class="button primary" type="button" id="game-start-intro" data-i18n="game_start_btn">Commencer</button>
+      </section>
+
+      <section class="game-shell" id="game-shell" aria-label="Jeu des panneaux" hidden>
+        <div class="game-title-row">
+          <div>
+            <p class="eyebrow" data-i18n="game_eyebrow">Jeu</p>
+            <h2 data-i18n="game1_title">Coupe le bon panneau</h2>
+          </div>
+        </div>
+        <div class="slice-game" id="slice-game">
+          <div class="game-hud">
+            <div class="game-score"><span data-i18n="game_score_label">Score</span> <span id="game-score">0</span><span class="game-level-badge"><span data-i18n="game_level_label">Niv.</span> <span id="game-level">1</span></span></div>
+            <div class="game-best" id="game-best" hidden>🏆 <span id="game-best-score">0</span></div>
+            <div class="game-right-tools">
+              <button class="fullscreen-btn" type="button" id="game-fullscreen" aria-label="Plein écran" data-i18n-aria="game_fullscreen_label">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M9 4H4v5M4 4l7 7M15 20h5v-5M20 20l-7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="game-lives" id="game-lives" aria-label="Vies" data-i18n-aria="game_lives_label">♥♥♥♥♥</div>
+            </div>
+          </div>
+          <div class="target-card">
+            <span data-i18n="game_target_label">Panneau à couper</span>
+            <strong id="target-name" data-i18n="game_ready">Prêt ?</strong>
+          </div>
+          <div class="game-stage" id="game-stage"></div>
+          <div class="slice-trail" id="slice-trail" aria-hidden="true"></div>
+          <div class="game-overlay" id="game-overlay">
+            <div class="game-modal">
+              <h2 id="game-overlay-title" data-i18n="game_overlay_title_start">Coupe le panneau demandé</h2>
+              <p id="game-overlay-text" data-i18n="game_overlay_text_start">Tu as 5 vies. Le score double à chaque bonne réponse d'affilée, puis repart à 10 après une erreur.</p>
+              <button class="button primary" type="button" id="game-start" data-i18n="game_replay_btn">Rejouer</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+    
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Informations">
+        <a href="cours.html">Cours</a>
+        <a href="demarches-permis.html">Obtenir son permis</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="reglages.html">Réglages</a>
+        <a href="../index.html?stay=1">France</a>
+        <a href="../uk/index.html">Royaume-Uni</a>
+        <a href="../be/index.html">Belgique</a>
+        <a href="../ch/index.html">Suisse</a>
+      </nav>
+      <p>Routis Québec · Révision gratuite du code de la route. Site indépendant, non affilié à la SAAQ ni au gouvernement du Québec. Questions originales rédigées à partir des publications de la SAAQ et de Québec.ca : vérifie toujours les règles à jour sur saaq.gouv.qc.ca.</p>
+    </footer>
+    <script src="qc-questions-data.js"></script>
+    <script src="qc-extra-data.js"></script>
+<script>
+const signs=qcSigns.filter(s=>s.svg&&s.name);
+const signSvg=s=>'<div class="sign-art" aria-hidden="true">'+s.svg+'</div>';
+const signField=(s,k)=>s[k]||"";
+function safeGetNumber(k,d){try{const v=Number(localStorage.getItem(k));return isFinite(v)&&v?v:d;}catch(e){return d;}}
+function safeSetNumber(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
+const t=(k,p)=>k==="game_over_title"?"Partie terminée":"Score final : "+p.score+". Rejoue pour faire mieux !";
+function initSliceGame() {
+  const root = document.querySelector("#slice-game");
+  if (!root) return;
+
+  const shell = document.querySelector("#game-shell");
+  const intro = document.querySelector("#game-intro");
+  const stage = root.querySelector("#game-stage");
+  const scoreEl = root.querySelector("#game-score");
+  const levelEl = root.querySelector("#game-level");
+  const livesEl = root.querySelector("#game-lives");
+  const targetEl = root.querySelector("#target-name");
+  const bestBox = root.querySelector("#game-best");
+  const bestEl = root.querySelector("#game-best-score");
+  const overlay = root.querySelector("#game-overlay");
+  const overlayTitle = root.querySelector("#game-overlay-title");
+  const overlayText = root.querySelector("#game-overlay-text");
+  const startBtn = root.querySelector("#game-start");
+  const introStartBtn = document.querySelector("#game-start-intro");
+  const fullscreenBtn = root.querySelector("#game-fullscreen");
+  const trail = root.querySelector("#slice-trail");
+  const maxLives = 5;
+
+  const baseSpawnDelay = 1150;
+  const minSpawnDelay = 380;
+  const baseSpeed = 60;
+  const maxSpeed = 230;
+  const baseMaxActive = 3;
+  const maxMaxActive = 7;
+  const maxLevel = 15;
+  const correctPerLevel = 4;
+
+  const game = {
+    running: false,
+    score: 0,
+    lives: maxLives,
+    combo: 0,
+    correct: 0,
+    level: 1,
+    target: null,
+    active: [],
+    lastSpawn: 0,
+    lastTime: 0,
+    spawnDelay: baseSpawnDelay,
+    speed: baseSpeed,
+    maxActive: baseMaxActive,
+    pointerDown: false,
+    lastPoint: null,
+    raf: null
+  };
+
+  function bestScore() {
+    return safeGetNumber("qcSliceBest", 0);
+  }
+
+  function updateBestVisibility() {
+    const best = bestScore();
+    if (best > 0) {
+      bestBox.hidden = false;
+      bestEl.textContent = best;
+    } else {
+      bestBox.hidden = true;
+    }
+  }
+
+  function setLives() {
+    livesEl.textContent = "♥".repeat(game.lives) + "♡".repeat(maxLives - game.lives);
+  }
+
+  function setScore() {
+    scoreEl.textContent = game.score;
+  }
+
+  function setLevel() {
+    if (levelEl) levelEl.textContent = game.level;
+  }
+
+  function applyLevel() {
+    const progress = (game.level - 1) / (maxLevel - 1);
+    game.spawnDelay = Math.round(baseSpawnDelay - (baseSpawnDelay - minSpawnDelay) * progress);
+    game.speed = Math.round(baseSpeed + (maxSpeed - baseSpeed) * progress);
+    game.maxActive = Math.min(maxMaxActive, baseMaxActive + Math.floor((game.level - 1) / 2));
+    setLevel();
+  }
+
+  function registerWin() {
+    game.correct += 1;
+    const newLevel = Math.min(maxLevel, 1 + Math.floor(game.correct / correctPerLevel));
+    if (newLevel !== game.level) {
+      game.level = newLevel;
+      applyLevel();
+    }
+  }
+
+  function chooseTarget() {
+    const pool = game.active.length ? game.active.map((item) => item.sign) : signs;
+    game.target = pool[Math.floor(Math.random() * pool.length)];
+    targetEl.textContent = signField(game.target, "name");
+  }
+
+  function spawnSign() {
+    const sign = signs[Math.floor(Math.random() * signs.length)];
+    const node = document.createElement("button");
+    node.type = "button";
+    node.className = "falling-sign";
+    node.dataset.id = sign.id;
+    node.innerHTML = `${signSvg(sign)}<small>${sign.code || ""}</small>`;
+    const rect = root.getBoundingClientRect();
+    const width = rect.width;
+    const x = Math.max(10, Math.random() * Math.max(20, width - 140));
+    const item = {
+      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+      sign,
+      node,
+      x,
+      y: -170,
+      speed: game.speed + Math.random() * 25
+    };
+    stage.appendChild(node);
+    game.active.push(item);
+    if (!game.target || !game.active.some((active) => active.sign.id === game.target.id)) chooseTarget();
+  }
+
+  function loseLife() {
+    game.lives -= 1;
+    game.combo = 0;
+    setLives();
+    if (game.lives <= 0) endGame();
+  }
+
+  function removeItem(item) {
+    item.node.remove();
+    game.active = game.active.filter((active) => active !== item);
+  }
+
+  function cutItem(item) {
+    if (!game.running) return;
+    if (item.sign.id === game.target.id) {
+      const levelBonus = 1 + (game.level - 1) * 0.35;
+      const gained = Math.round(10 * Math.pow(2, game.combo) * levelBonus);
+      game.score += gained;
+      game.combo += 1;
+      registerWin();
+      removeItem(item);
+      setScore();
+      chooseTarget();
+    } else {
+      game.combo = 0;
+      removeItem(item);
+      loseLife();
+      chooseTarget();
+    }
+  }
+
+  function tick(time) {
+    if (!game.running) return;
+    if (!game.lastTime) game.lastTime = time;
+    const dt = Math.min(34, time - game.lastTime) / 1000;
+    game.lastTime = time;
+
+    if (time - game.lastSpawn > game.spawnDelay && game.active.length < game.maxActive) {
+      spawnSign();
+      game.lastSpawn = time;
+    }
+
+    const rootRect = root.getBoundingClientRect();
+    game.active.slice().forEach((item) => {
+      item.y += item.speed * dt;
+      item.node.style.transform = `translate(${item.x}px, ${item.y}px)`;
+      if (item.y > rootRect.height + 20) {
+        const wasTarget = item.sign.id === game.target?.id;
+        removeItem(item);
+        if (wasTarget) {
+          loseLife();
+          chooseTarget();
+        }
+      }
+    });
+
+    game.raf = requestAnimationFrame(tick);
+  }
+
+  function rootPoint(event) {
+    const rect = root.getBoundingClientRect();
+    return {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top
+    };
+  }
+
+  function drawTrail(a, b) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const length = Math.hypot(dx, dy);
+    if (length < 10) return;
+    const line = document.createElement("span");
+    line.className = "slice-line";
+    line.style.width = `${length}px`;
+    line.style.left = `${a.x}px`;
+    line.style.top = `${a.y}px`;
+    line.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+    trail.appendChild(line);
+    window.setTimeout(() => line.remove(), 180);
+  }
+
+  function pointNearSegment(point, a, b, tolerance) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len2 = dx * dx + dy * dy;
+    if (!len2) return Math.hypot(point.x - a.x, point.y - a.y) <= tolerance;
+    const tVal = Math.max(0, Math.min(1, ((point.x - a.x) * dx + (point.y - a.y) * dy) / len2));
+    const x = a.x + tVal * dx;
+    const y = a.y + tVal * dy;
+    return Math.hypot(point.x - x, point.y - y) <= tolerance;
+  }
+
+  function checkCuts(a, b) {
+    const rootRect = root.getBoundingClientRect();
+    game.active.slice().forEach((item) => {
+      const rect = item.node.getBoundingClientRect();
+      const center = {
+        x: rect.left - rootRect.left + rect.width / 2,
+        y: rect.top - rootRect.top + rect.height / 2
+      };
+      const tolerance = Math.max(rect.width, rect.height) * 0.46;
+      if (pointNearSegment(center, a, b, tolerance)) cutItem(item);
+    });
+  }
+
+  function startGame() {
+    if (shell) shell.hidden = false;
+    if (intro) intro.hidden = true;
+    game.running = true;
+    game.score = 0;
+    game.lives = maxLives;
+    game.combo = 0;
+    game.correct = 0;
+    game.level = 1;
+    game.active.forEach((item) => item.node.remove());
+    game.active = [];
+    game.target = null;
+    game.lastSpawn = 0;
+    game.lastTime = 0;
+    applyLevel();
+    overlay.hidden = true;
+    setScore();
+    setLives();
+    updateBestVisibility();
+    spawnSign();
+    chooseTarget();
+    game.raf = requestAnimationFrame(tick);
+  }
+
+  function endGame() {
+    game.running = false;
+    cancelAnimationFrame(game.raf);
+    const previousBest = bestScore();
+    if (game.score > previousBest) {
+      safeSetNumber("qcSliceBest", game.score);
+    }
+    updateBestVisibility();
+    overlayTitle.textContent = t("game_over_title");
+    overlayText.textContent = t("game_over_text", { score: game.score });
+    startBtn.textContent = t("game_replay_btn");
+    overlay.hidden = false;
+  }
+
+  root.addEventListener("pointerdown", (event) => {
+    if (!game.running) return;
+    if (event.target.closest(".game-hud")) return;
+    game.pointerDown = true;
+    game.lastPoint = rootPoint(event);
+    root.setPointerCapture(event.pointerId);
+  });
+
+  root.addEventListener("pointermove", (event) => {
+    if (!game.running || !game.pointerDown || !game.lastPoint) return;
+    const next = rootPoint(event);
+    drawTrail(game.lastPoint, next);
+    checkCuts(game.lastPoint, next);
+    game.lastPoint = next;
+  });
+
+  function stopPointer() {
+    game.pointerDown = false;
+    game.lastPoint = null;
+  }
+
+  root.addEventListener("pointerup", stopPointer);
+  root.addEventListener("pointercancel", stopPointer);
+  startBtn.addEventListener("click", startGame);
+  if (introStartBtn) introStartBtn.addEventListener("click", startGame);
+  if (fullscreenBtn) {
+    fullscreenBtn.addEventListener("click", async () => {
+      const target = shell || root;
+      const isExpanded = target.classList.contains("is-expanded") || Boolean(document.fullscreenElement);
+      if (isExpanded) {
+        target.classList.remove("is-expanded");
+        await document.exitFullscreen().catch(() => {});
+        return;
+      }
+      target.classList.add("is-expanded");
+      if (target.requestFullscreen) {
+        await target.requestFullscreen().catch(() => {});
+      }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && shell) shell.classList.remove("is-expanded");
+    });
+  }
+  updateBestVisibility();
+  setScore();
+  setLives();
+  setLevel();
+  overlay.hidden = true;
+}
+
+initSliceGame();
+</script>
+  </body>
+</html>

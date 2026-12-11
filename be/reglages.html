@@ -56,9 +56,9 @@
       <p>Routis Belgique · Révision gratuite du code de la route. Site indépendant, non affilié au SPF Mobilité et Transports ni aux Régions (Wallonie, Flandre, Bruxelles). Questions originales rédigées à partir de sources publiques belges : vérifie toujours les règles à jour sur mobilit.belgium.be.</p>
     </footer>
     <script>
-const radios=document.querySelectorAll("input[name=country]");let cur="be";try{cur=localStorage.getItem("routis_country")||"be";}catch(e){}
+const radios=document.querySelectorAll("input[name=country]");let cur="be";
 radios.forEach(r=>{if(r.value===cur)r.checked=true;r.addEventListener("change",()=>{try{localStorage.setItem("routis_country",r.value);}catch(e){}
- const m={fr:"../index.html?stay=1",qc:"index.html",be:"../be/index.html",ch:"../ch/index.html",uk:"../uk/index.html"};
+ const m={fr:"../index.html?stay=1",qc:"../qc/index.html",be:"../be/index.html",ch:"../ch/index.html",uk:"../uk/index.html"};
  document.getElementById("saved").textContent="Enregistré. Ouverture…";setTimeout(()=>{location.href=m[r.value];},400);});});
 </script>
   </body>
