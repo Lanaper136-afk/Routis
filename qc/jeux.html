@@ -30,7 +30,214 @@
       <div class="topbar-end"><a class="button secondary" href="reglages.html#pays">Changer de pays</a></div>
     </header>
     <main id="top">
-<section class="page-hero"><p class="eyebrow">Jeux</p><h1>Jeux du code de la route</h1><p>Choisis un jeu pour réviser les panneaux et les règles avec des réflexes, du rythme et un score à battre.</p></section><section class="hm-wrap hm-section"><div class="hm-grid"><a class="hm-card" href="jeu-coupe.html"><div class="hm-card-visual uk-vis" aria-hidden="true">✂️</div><h3>Coupe le bon panneau</h3><p>Trace un geste sur le panneau demandé avant qu'il ne tombe. 5 vies, de plus en plus vite.</p><span class="hm-card-go">Jouer</span></a><a class="hm-card" href="jeu-eclair.html"><div class="hm-card-visual uk-vis" aria-hidden="true">⚡</div><h3>Vrai ou faux éclair</h3><p>Un panneau et un nom : est-ce le bon ? 60 secondes, une erreur coûte 5 secondes.</p><span class="hm-card-go">Jouer</span></a><a class="hm-card" href="jeu-memoire.html"><div class="hm-card-visual uk-vis" aria-hidden="true">🧠</div><h3>Mémoire des panneaux</h3><p>Retourne les cartes et associe chaque panneau à son nom.</p><span class="hm-card-go">Jouer</span></a><a class="hm-card" href="jeu-dangers.html"><div class="hm-card-visual uk-vis" aria-hidden="true">🚦</div><h3>Repérer les dangers</h3><p>Courtes scènes vues depuis le siège du conducteur : clique dès que le danger apparaît.</p><span class="hm-card-go">Jouer</span></a><a class="hm-card" href="express.html"><div class="hm-card-visual uk-vis" aria-hidden="true">🏁</div><h3>Défi express</h3><p>Réponds à un maximum de questions en 60 secondes.</p><span class="hm-card-go">Jouer</span></a><a class="hm-card" href="jeu-trie.html"><div class="hm-card-visual uk-vis" aria-hidden="true">🗂️</div><h3>Trie les panneaux</h3><p>Danger ou règle à respecter ? Décide vite.</p><span class="hm-card-go">Jouer</span></a><a class="hm-card" href="jeu-vrai-faux.html"><div class="hm-card-visual uk-vis" aria-hidden="true">✅</div><h3>Vrai ou faux (règles)</h3><p>Lis l'énoncé et dis s'il est juste.</p><span class="hm-card-go">Jouer</span></a><a class="hm-card" href="simulations.html"><div class="hm-card-visual uk-vis" aria-hidden="true">🚗</div><h3>Simulations</h3><p>Choisis la bonne réaction dans une situation de conduite.</p><span class="hm-card-go">Jouer</span></a></div></section>
+<section class="page-hero"><p class="eyebrow">Jeux</p><h1>Jeux du code de la route</h1><p>Choisis un jeu pour réviser les panneaux et les règles avec des réflexes, du rythme et un score à battre.</p></section><style>
+.game-intro {
+  width: min(720px, calc(100% - 32px));
+  margin: 28px auto 64px;
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.game-intro h2 {
+  margin-bottom: 12px;
+}
+
+.game-intro p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.game-cover {
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+  margin: 22px 0;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(14, 44, 79, 0.24), rgba(12, 20, 32, 0.18)),
+    linear-gradient(135deg, #eaf3ff, #dff8ef 55%, #fff4d6);
+  border: 1px solid var(--line);
+}
+
+.game-cover-road {
+  position: absolute;
+  inset: 68px -24px auto;
+  height: 112px;
+  transform: rotate(-6deg);
+  background: #3f4b58;
+  box-shadow: inset 0 0 0 7px rgba(255, 255, 255, 0.12);
+}
+
+.game-cover-road::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #fff 0 36px, transparent 36px 72px);
+}
+
+.game-cover-sign {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  font-weight: 900;
+  filter: drop-shadow(0 12px 18px rgba(20, 33, 51, 0.22));
+}
+
+.game-cover-stop {
+  left: 9%;
+  top: 34px;
+  color: #fff;
+  background: var(--red);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+.game-cover-danger {
+  right: 12%;
+  top: 26px;
+  color: #111;
+  background: #fff;
+  border: 9px solid var(--red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  padding-top: 24px;
+}
+
+.game-cover-slice {
+  position: absolute;
+  left: 28%;
+  right: 18%;
+  top: 104px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fff, #6fdcff, transparent);
+  box-shadow: 0 0 26px rgba(111, 220, 255, 0.88);
+  transform: rotate(-18deg);
+}
+
+.game-cover > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.game-intro a.button {
+  display: inline-block;
+}
+
+.game-shell[hidden] {
+  display: none;
+}
+
+.game-shell.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100vw;
+  margin: 0;
+  padding: 14px;
+  background: var(--paper);
+}
+
+.game-shell.is-expanded .slice-game {
+  height: calc(100vh - 92px);
+  min-height: calc(100vh - 92px);
+}
+
+.game-title-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.game-title-row h2 {
+  margin-bottom: 0;
+}
+
+.slice-game:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+}
+
+.game-level-badge {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.78em;
+  font-weight: 900;
+}
+
+.game-right-tools {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  gap: 10px;
+}
+
+.fullscreen-btn {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  font-weight: 900;
+}
+
+.fullscreen-btn svg {
+  width: 24px;
+  height: 24px;
+}
+    </style><section class="game-intro"><h2>Coupe le bon panneau</h2><p>Regarde le nom affiché, puis trace un geste fluide sur le panneau correspondant avant qu'il ne tombe.</p><div class="game-cover" aria-hidden="true">
+          <div class="game-cover-road"></div>
+          <span class="game-cover-sign game-cover-stop">STOP</span>
+          <span class="game-cover-sign game-cover-danger">!</span>
+          <span class="game-cover-slice"></span>
+        </div><a class="button primary" href="jeu-coupe.html">Commencer</a></section><section class="game-intro" id="more-games-1">
+        <h2>Vrai ou faux éclair</h2>
+        <p>Un panneau et un nom s'affichent : est-ce le bon ? Tu as 60 secondes, mais une erreur te coûte 5 secondes.</p>
+        <div class="game-cover" aria-hidden="true"><svg viewBox="0 0 650 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf3ff"/><stop offset=".55" stop-color="#dff8ef"/><stop offset="1" stop-color="#fff4d6"/></linearGradient></defs><rect width="650" height="220" fill="url(#g1)"/><g filter="drop-shadow(0 10px 14px rgba(20,33,51,.22))"><circle cx="190" cy="112" r="68" fill="#1faa6b"/><path d="M155 114l27 27 52-58" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="460" cy="112" r="68" fill="#d92b3a"/><path d="M430 82l60 60M490 82l-60 60" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g><path d="M345 40l-34 66h26l-14 62 52-82h-27l24-46z" fill="#ffc93c" stroke="#e0a100" stroke-width="3" stroke-linejoin="round"/></svg></div>
+        <a class="button primary" href="jeu-eclair.html">Commencer</a>
+      </section><section class="game-intro" id="more-games-2">
+        <h2>Mémoire des panneaux</h2>
+        <p>Retourne les cartes et associe chaque panneau à son nom. Moins tu fais de coups, meilleur est ton score.</p>
+        <div class="game-cover" aria-hidden="true"><svg viewBox="0 0 650 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf3ff"/><stop offset=".55" stop-color="#dff8ef"/><stop offset="1" stop-color="#fff4d6"/></linearGradient></defs><rect width="650" height="220" fill="url(#g2)"/><g filter="drop-shadow(0 8px 12px rgba(20,33,51,.2))"><rect x="92" y="38" width="108" height="144" rx="12" fill="#fff" stroke="#cfd9e6" stroke-width="3"/><polygon points="130,72 162,72 184,94 184,126 162,148 130,148 108,126 108,94" fill="#d92b3a"/><text x="146" y="116" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#fff">STOP</text><rect x="224" y="38" width="108" height="144" rx="12" fill="#1769e0"/><text x="278" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="64" fill="#fff">?</text><rect x="356" y="38" width="108" height="144" rx="12" fill="#fff" stroke="#cfd9e6" stroke-width="3"/><polygon points="410,66 450,142 370,142" fill="#fff" stroke="#d92b3a" stroke-width="10" stroke-linejoin="round"/><rect x="406" y="92" width="8" height="26" rx="3" fill="#111"/><circle cx="410" cy="129" r="5" fill="#111"/><rect x="488" y="38" width="108" height="144" rx="12" fill="#1769e0"/><text x="542" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="64" fill="#fff">?</text></g></svg></div>
+        <a class="button primary" href="jeu-memoire.html">Commencer</a>
+      </section><section class="game-intro" id="more-games-3">
+        <h2>Repérer les dangers</h2>
+        <p>De courtes scènes animées vues depuis le siège du conducteur : clique dès que tu repères un danger qui se développe.</p>
+        <div class="game-cover" aria-hidden="true"><svg viewBox="0 0 650 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf3ff"/><stop offset=".55" stop-color="#dff8ef"/><stop offset="1" stop-color="#fff4d6"/></linearGradient></defs><rect width="650" height="220" fill="url(#g3)"/><polygon points="250,0 400,0 640,220 10,220" fill="#3f4b58"/><polygon points="250,0 262,0 70,220 10,220" fill="#59646f"/><polygon points="388,0 400,0 640,220 580,220" fill="#59646f"/><g fill="#fff"><polygon points="322,10 328,10 332,50 318,50"/><polygon points="316,72 334,72 341,128 309,128"/><polygon points="305,152 345,152 358,220 292,220"/></g><g filter="drop-shadow(0 8px 12px rgba(20,33,51,.25))"><circle cx="440" cy="150" r="22" fill="#ff7a00"/><path d="M420 144q20 -8 40 0M420 158q20 8 40 0" fill="none" stroke="#fff" stroke-width="4"/><polygon points="170,40 214,118 126,118" fill="#fff" stroke="#d92b3a" stroke-width="11" stroke-linejoin="round"/><rect x="166" y="66" width="8" height="28" rx="3" fill="#111"/><circle cx="170" cy="105" r="5.5" fill="#111"/></g></svg></div>
+        <a class="button primary" href="jeu-dangers.html">Commencer</a>
+      </section><section class="game-intro" id="more-games-4">
+        <h2>Défi express</h2>
+        <p>Réponds à un maximum de questions en 60 secondes. Une erreur te coûte 5 secondes.</p>
+        <div class="game-cover" aria-hidden="true"><svg viewBox="0 0 650 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf3ff"/><stop offset=".55" stop-color="#dff8ef"/><stop offset="1" stop-color="#fff4d6"/></linearGradient></defs><rect width="650" height="220" fill="url(#g4)"/><g filter="drop-shadow(0 10px 14px rgba(20,33,51,.22))"><circle cx="190" cy="112" r="68" fill="#1faa6b"/><path d="M155 114l27 27 52-58" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="460" cy="112" r="68" fill="#d92b3a"/><path d="M430 82l60 60M490 82l-60 60" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g><path d="M345 40l-34 66h26l-14 62 52-82h-27l24-46z" fill="#ffc93c" stroke="#e0a100" stroke-width="3" stroke-linejoin="round"/></svg></div>
+        <a class="button primary" href="express.html">Commencer</a>
+      </section><section class="game-intro" id="more-games-5">
+        <h2>Trie les panneaux</h2>
+        <p>Danger, interdiction, obligation, indication… range chaque panneau dans la bonne famille avant la fin du temps.</p>
+        <div class="game-cover" aria-hidden="true"><svg viewBox="0 0 650 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf3ff"/><stop offset=".55" stop-color="#dff8ef"/><stop offset="1" stop-color="#fff4d6"/></linearGradient></defs><rect width="650" height="220" fill="url(#g5)"/><g filter="drop-shadow(0 10px 14px rgba(20,33,51,.22))"><circle cx="190" cy="112" r="68" fill="#1faa6b"/><path d="M155 114l27 27 52-58" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="460" cy="112" r="68" fill="#d92b3a"/><path d="M430 82l60 60M490 82l-60 60" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g><path d="M345 40l-34 66h26l-14 62 52-82h-27l24-46z" fill="#ffc93c" stroke="#e0a100" stroke-width="3" stroke-linejoin="round"/></svg></div>
+        <a class="button primary" href="jeu-trie.html">Commencer</a>
+      </section><p class="uk-sub" style="margin:24px 0">Aussi : <a href="jeu-vrai-faux.html">Vrai ou faux (règles)</a> · <a href="simulations.html">Simulations de conduite</a></p>
     </main>
     <footer class="site-footer">
       <nav aria-label="Informations">
