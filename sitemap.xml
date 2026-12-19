@@ -589,42 +589,6 @@
     <loc>https://code-route-gratuit-routis.netlify.app/ch/confidentialite.html</loc>
   </url>
   <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-alcool.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-circulation.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-environnement.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-permis.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-priorite.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-secours.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-securite.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-signalisation.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-stationnement.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-usagers.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-vehicule.html</loc>
-  </url>
-  <url>
-    <loc>https://code-route-gratuit-routis.netlify.app/ch/cours-vitesse.html</loc>
-  </url>
-  <url>
     <loc>https://code-route-gratuit-routis.netlify.app/ch/cours.html</loc>
   </url>
   <url>
@@ -765,4 +729,18 @@
   <url>
     <loc>https://code-route-gratuit-routis.netlify.app/qc/simulations.html</loc>
   </url>
+
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/course-animals.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/course-emergency.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/course-roadworks.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/course-signs.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/course-towing.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/game-memory.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/game-sort.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/game-truefalse.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/games.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/getting-your-licence.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/memo.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/series.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://code-route-gratuit-routis.netlify.app/uk/simulations.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>
