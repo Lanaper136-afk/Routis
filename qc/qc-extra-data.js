@@ -929,12 +929,12 @@ qcQuestions.push(...[
 "question": "Quand la limite de vitesse en zone scolaire s'applique-t-elle ?",
 "options": [
 "Seulement en juillet",
-"De 7 h à 17 h, du lundi au vendredi, de septembre à juin",
+"Pendant les heures, jours et mois indiqués sur le panneau",
 "Seulement le samedi",
 "Toute la nuit"
 ],
 "correctIndex": 1,
-"explanation": "En zone scolaire, la limite est de 50 km/h ou moins pendant la période scolaire indiquée (7 h à 17 h en semaine, de septembre à juin)."
+"explanation": "En zone scolaire, quand la limite est différente, un panneau précise les heures, les jours et les mois où elle s'applique (SAAQ)."
 },
 {
 "id": "qcx73",
@@ -1169,7 +1169,25 @@ qcQuestions.push(...[
 ],
 "correctIndex": 0,
 "explanation": "Tenir un téléphone en main au volant entraîne une amende et des points d'inaptitude."
-}
+},
+{"id": "qcx91", "theme": "urgence", "question": "Au Québec, un véhicule d'urgence est immobilisé, gyrophares allumés. Si tu ne respectes pas le corridor de sécurité, tu risques…", "options": ["Un avertissement seulement", "Une amende de 200 $ à 300 $ et 4 points d'inaptitude", "Une amende de 30 $", "Aucune sanction sur une route à faible circulation"], "correctIndex": 1, "explanation": "Ne pas respecter le corridor de sécurité peut entraîner une amende de 200 $ à 300 $ et 4 points d'inaptitude (SAAQ)."},
+{"id": "qcx92", "theme": "permis", "question": "Après un échec à l'examen pratique de la SAAQ, au bout de combien de temps peut-on le reprendre ?", "options": ["14 jours", "7 jours", "28 jours", "3 mois"], "correctIndex": 2, "explanation": "Un délai minimal de 28 jours est imposé avant la reprise de l'examen pratique."},
+{"id": "qcx93", "theme": "permis", "question": "Après un échec à l'examen théorique de la SAAQ, le délai minimal avant la reprise est de…", "options": ["28 jours", "Il n'y a pas de délai", "2 mois", "7 jours"], "correctIndex": 0, "explanation": "Il faut attendre au moins 28 jours avant de reprendre l'examen théorique."},
+{"id": "qcx94", "theme": "permis", "question": "À partir de quand peut-on passer l'examen théorique de la SAAQ avec un permis d'apprenti ?", "options": ["Après 10 mois", "Après 12 mois", "Dès la remise du permis", "Après 6 mois"], "correctIndex": 0, "explanation": "Il faut être titulaire du permis d'apprenti conducteur depuis au moins 10 mois pour l'examen théorique."},
+{"id": "qcx95", "theme": "permis", "question": "Combien de temps faut-il détenir le permis d'apprenti avant l'examen pratique ?", "options": ["8 mois", "12 mois", "6 mois", "10 mois"], "correctIndex": 1, "explanation": "Il faut détenir le permis d'apprenti conducteur depuis au moins 12 mois pour passer l'examen pratique."},
+{"id": "qcx96", "theme": "restrictions", "question": "Avec un permis d'apprenti, entre quelles heures est-il interdit de conduire ?", "options": ["De 1 h à 4 h", "De minuit à 5 h", "De 23 h à 6 h", "De 22 h à 5 h"], "correctIndex": 1, "explanation": "Un apprenti ne peut pas conduire entre minuit et cinq heures."},
+{"id": "qcx97", "theme": "restrictions", "question": "Depuis combien de temps l'accompagnateur d'un apprenti doit-il détenir son permis valide ?", "options": ["1 an", "6 mois", "2 ans", "5 ans"], "correctIndex": 2, "explanation": "L'accompagnateur doit être titulaire depuis au moins 2 ans d'un permis valide de la classe appropriée."},
+{"id": "qcx98", "theme": "vitesse", "question": "Quel est le montant de base d'une amende pour excès de vitesse au Québec ?", "options": ["15 $", "100 $", "30 $", "10 $"], "correctIndex": 2, "explanation": "L'amende est de 30 $ plus un montant par tranche complète de 5 km/h excédant la limite."},
+{"id": "qcx99", "theme": "vitesse", "question": "Dans une zone de 50 km/h, à partir de quel excès parle-t-on de grand excès de vitesse ?", "options": ["30 km/h ou plus", "40 km/h ou plus", "50 km/h ou plus", "20 km/h ou plus"], "correctIndex": 1, "explanation": "Dans une zone de 60 km/h ou moins, un excès de 40 km/h ou plus est un grand excès de vitesse."},
+{"id": "qcx100", "theme": "vitesse", "question": "Dans une zone de 80 km/h, un grand excès de vitesse commence à…", "options": ["60 km/h au-dessus", "30 km/h au-dessus de la limite", "50 km/h au-dessus", "40 km/h au-dessus"], "correctIndex": 2, "explanation": "Dans une zone de plus de 60 et d'au plus 90 km/h, le grand excès commence à 50 km/h au-dessus de la limite."},
+{"id": "qcx101", "theme": "vitesse", "question": "Dans une zone de 100 km/h, un grand excès de vitesse commence à…", "options": ["40 km/h au-dessus de la limite", "60 km/h au-dessus", "50 km/h au-dessus", "80 km/h au-dessus"], "correctIndex": 1, "explanation": "Dans une zone de 100 km/h ou plus, le seuil est de 60 km/h au-dessus de la limite."},
+{"id": "qcx102", "theme": "vitesse", "question": "Que devient l'amende pour excès de vitesse dans une zone de travaux routiers ?", "options": ["Elle est remplacée par un avertissement", "Elle est réduite de moitié", "Elle reste la même", "Elle est doublée"], "correctIndex": 3, "explanation": "Dans une zone de travaux routiers ou une zone scolaire en période scolaire, l'amende double."},
+{"id": "qcx103", "theme": "vitesse", "question": "Qu'arrive-t-il aux amendes pour excès de vitesse en zone scolaire pendant la période scolaire ?", "options": ["Elles sont réduites", "Elles sont doublées", "Elles sont triplées", "Elles ne changent pas"], "correctIndex": 1, "explanation": "Dans une zone scolaire, les amendes pour excès de vitesse sont doublées durant la période scolaire."},
+{"id": "qcx104", "theme": "points", "question": "Pendant combien de temps les points d'inaptitude restent-ils inscrits au dossier après la déclaration de culpabilité ?", "options": ["5 ans", "2 ans", "1 an", "6 mois"], "correctIndex": 1, "explanation": "Les points restent inscrits pendant les deux années qui suivent la déclaration de culpabilité."},
+{"id": "qcx105", "theme": "points", "question": "Payer une amende équivaut à…", "options": ["Une déclaration de culpabilité", "Contester l'infraction", "Un simple avertissement", "Un effacement des points"], "correctIndex": 0, "explanation": "Payer l'amende équivaut à une déclaration de culpabilité, donc les points sont inscrits."},
+{"id": "qcx106", "theme": "points", "question": "À partir de combien de points un apprenti ou un probatoire voit-il son permis révoqué ?", "options": ["12 points", "2 points", "4 points", "8 points"], "correctIndex": 2, "explanation": "Pour un apprenti ou un probatoire, le régime est de 4 points : le permis est révoqué dès que 4 points sont atteints."},
+{"id": "qcx107", "theme": "stationnement", "question": "À quelle distance minimale d'une borne d'incendie est-il interdit d'immobiliser son véhicule ?", "options": ["3 m", "20 m", "1 m", "10 m"], "correctIndex": 0, "explanation": "Il est interdit d'immobiliser son véhicule à moins de 3 m d'une borne d'incendie."},
+{"id": "qcx108", "theme": "stationnement", "question": "Quand on stationne le long d'un trottoir, à quelle distance maximale de la bordure doit-on se placer ?", "options": ["1 m", "2 m", "30 cm", "10 cm"], "correctIndex": 2, "explanation": "On stationne à au plus 30 centimètres de la bordure, dans le sens de la circulation."}
 ]);
 Object.assign(qcThemes,{"priorites": "Priorités et feux", "giratoire": "Carrefours giratoires", "cyclistes": "Cyclistes et angle mort", "pietons": "Piétons", "ceinture": "Ceinture et sièges d'enfant", "conditions": "Conditions de la route et fatigue", "autoroute": "Autoroute", "depassement": "Dépassement et lignes", "urgence": "Urgence et accidents", "stationnement": "Stationnement et arrêt"});
 qcSigns.push(

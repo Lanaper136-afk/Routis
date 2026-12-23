@@ -435,12 +435,12 @@ const qcQuestions = [
 "question": "Quand l'amende doublée en zone scolaire s'applique-t-elle ?",
 "options": [
 "Tous les jours, toute l'année",
-"De 7 h à 17 h, du lundi au vendredi, de septembre à juin",
+"Pendant la période scolaire",
 "De 6 h à 22 h, tous les jours",
 "Seulement pendant la récréation"
 ],
 "correctIndex": 1,
-"explanation": "Elle s'applique de 7 h à 17 h, du lundi au vendredi, de septembre à juin."
+"explanation": "Elle s'applique durant la période scolaire. Si la limite y est différente, un panneau précise les heures, les jours et les mois (SAAQ)."
 },
 {
 "id": "qc35",
@@ -806,7 +806,7 @@ const qcQuestions = [
 "question": "Combien de temps les points d'inaptitude demeurent-ils inscrits au dossier ?",
 "options": ["1 an","2 ans","5 ans","10 ans"],
 "correctIndex": 1,
-"explanation": "Les points restent inscrits pendant 2 ans à partir de la date de l'infraction."
+"explanation": "Les points restent inscrits pendant les 2 ans qui suivent la déclaration de culpabilité (payer l'amende équivaut à plaider coupable)."
 },
 {
 "id": "qc67",
