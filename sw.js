@@ -1,7 +1,7 @@
 // Service worker for Routis — cache-first offline support.
 // Bump CACHE_VERSION on every deploy that changes any cached file so old
 // caches get cleaned up and users are not stuck on a stale version.
-const CACHE_VERSION = "routis-v51";
+const CACHE_VERSION = "routis-v52";
 const CACHE_NAME = CACHE_VERSION;
 
 // Every file needed to fully use the site offline. Paths are relative to
@@ -149,47 +149,56 @@ self.addEventListener("fetch", (event) => {
   // Supabase calls, etc.) — let the browser handle those normally.
   if (url.origin !== self.location.origin) return;
 
-  // Navigations (typing a URL, following a link, reloading a page):
-  // try the network first is unnecessary here since content is static,
-  // so go cache-first and fall back to the cached index.html offline.
+  // Navigations: network first (so visitors always get the latest version of
+  // a page after a deploy), with the cache as a fallback when offline or slow.
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) return cached;
-        return fetch(request)
+      new Promise((resolve) => {
+        let settled = false;
+        const fromCache = () =>
+          caches.match(request).then((cached) => cached || caches.match(OFFLINE_FALLBACK));
+        const timer = setTimeout(() => {
+          fromCache().then((c) => { if (c && !settled) { settled = true; resolve(c); } });
+        }, 4000);
+        fetch(request)
           .then((response) => {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-            return response;
+            clearTimeout(timer);
+            if (response && response.status === 200) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            }
+            if (!settled) { settled = true; resolve(response); }
           })
-          .catch(() => caches.match(OFFLINE_FALLBACK));
+          .catch(() => {
+            clearTimeout(timer);
+            if (!settled) fromCache().then((c) => { settled = true; resolve(c || Response.error()); });
+          });
       })
     );
     return;
   }
 
-  // Static assets: cache-first, network as fallback, and top up the cache
-  // with whatever we fetch so future loads stay offline-capable.
+  // Static assets: serve from cache for speed, and refresh the cached copy in
+  // the background so the next visit gets any new version.
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request)
+      const network = fetch(request)
         .then((response) => {
-          if (!response || response.status !== 200 || response.type === "opaque") {
-            return response;
+          if (response && response.status === 200 && response.type !== "opaque") {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() => {
-          // Last resort for a document-like request that isn't a
-          // navigation (e.g. fetched via JS): fall back to index.html.
-          if (request.headers.get("accept") && request.headers.get("accept").includes("text/html")) {
-            return caches.match(OFFLINE_FALLBACK);
-          }
-          return undefined;
-        });
+        .catch(() => undefined);
+      if (cached) { network.catch(() => {}); return cached; }
+      return network.then((response) => {
+        if (response) return response;
+        if (request.headers.get("accept") && request.headers.get("accept").includes("text/html")) {
+          return caches.match(OFFLINE_FALLBACK);
+        }
+        return undefined;
+      });
     })
   );
 });
