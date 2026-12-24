@@ -101,25 +101,25 @@ function safeSetNumber(key, value) {
 function signSvg(sign) {
   const icon = icons[sign.icon] || icons.bang;
   if (sign.shape === "zfe") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><rect x="10" y="24" width="100" height="72" rx="6" fill="#fff" stroke="#d62430" stroke-width="6"/><text x="60" y="52" text-anchor="middle" font-size="20" font-weight="900" fill="#111">ZFE</text><circle cx="38" cy="75" r="11" fill="#7bb53b"/><circle cx="60" cy="75" r="11" fill="#8a4fa3"/><circle cx="82" cy="75" r="11" fill="#f2c200"/></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="10" y="24" width="100" height="72" rx="6" fill="#fff" stroke="#d62430" stroke-width="6"/><text x="60" y="52" text-anchor="middle" font-size="20" font-weight="900" fill="#111">ZFE</text><circle cx="38" cy="75" r="11" fill="#7bb53b"/><circle cx="60" cy="75" r="11" fill="#8a4fa3"/><circle cx="82" cy="75" r="11" fill="#f2c200"/></svg></div>`;
   }
   if (sign.shape === "endsquare") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><rect x="12" y="12" width="96" height="96" rx="8" fill="#fff" stroke="#111" stroke-width="5"/><g>${icon}</g></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="12" y="12" width="96" height="96" rx="8" fill="#fff" stroke="#111" stroke-width="5"/><g>${icon}</g></svg></div>`;
   }
   if (sign.family === "danger") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><polygon points="60,8 112,104 8,104" fill="#fff" stroke="#d62430" stroke-width="10" join="round"/><g>${icon}</g></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><polygon points="60,8 112,104 8,104" fill="#fff" stroke="#d62430" stroke-width="10" join="round"/><g>${icon}</g></svg></div>`;
   }
   if (sign.family === "interdiction") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><circle cx="60" cy="60" r="49" fill="#fff" stroke="#d62430" stroke-width="10"/><g>${icon}</g></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="49" fill="#fff" stroke="#d62430" stroke-width="10"/><g>${icon}</g></svg></div>`;
   }
   if (sign.family === "obligation") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><circle cx="60" cy="60" r="52" fill="#1769e0"/><g fill="#fff" stroke="#fff">${icon}</g></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="52" fill="#1769e0"/><g fill="#fff" stroke="#fff">${icon}</g></svg></div>`;
   }
   if (sign.icon === "yield") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><polygon points="60,106 112,16 8,16" fill="#fff" stroke="#d62430" stroke-width="10" join="round"/></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><polygon points="60,106 112,16 8,16" fill="#fff" stroke="#d62430" stroke-width="10" join="round"/></svg></div>`;
   }
   if (sign.icon === "stop") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><polygon points="38,8 82,8 112,38 112,82 82,112 38,112 8,82 8,38" fill="#d62430"/><text x="60" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">STOP</text></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><polygon points="38,8 82,8 112,38 112,82 82,112 38,112 8,82 8,38" fill="#d62430"/><text x="60" y="68" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">STOP</text></svg></div>`;
   }
   // AB1, AB3b, AB5 and AB25 are triangular signs (red border), not diamonds.
   if (sign.id === "ab1" || sign.id === "ab3b" || sign.id === "ab5" || sign.id === "ab25") {
@@ -129,15 +129,15 @@ function signSvg(sign) {
       ab5: `<polygon points="50,52 70,52 80,62 80,82 70,92 50,92 40,82 40,62" fill="#d62430"/><text x="60" y="76" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">STOP</text>`,
       ab25: `<path d="M65.8 56.0A17 17 0 0 0 46.6 61.5" fill="none" stroke="#111" stroke-width="5.5"/><polygon points="41.5,57.5 41.1,68.6 51.7,65.5" fill="#111"/><path d="M70.9 85.0A17 17 0 0 0 75.8 65.6" fill="none" stroke="#111" stroke-width="5.5"/><polygon points="81.8,63.2 72.4,57.3 69.7,68.1" fill="#111"/><path d="M43.3 75.0A17 17 0 0 0 57.6 88.8" fill="none" stroke="#111" stroke-width="5.5"/><polygon points="56.7,95.3 66.5,90.1 58.5,82.4" fill="#111"/>`
     };
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><polygon points="60,8 112,104 8,104" fill="#fff" stroke="#d62430" stroke-width="10" join="round"/><g>${symbols[sign.id]}</g></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><polygon points="60,8 112,104 8,104" fill="#fff" stroke="#d62430" stroke-width="10" join="round"/><g>${symbols[sign.id]}</g></svg></div>`;
   }
   if (sign.family === "priorite") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><rect x="22" y="22" width="76" height="76" transform="rotate(45 60 60)" fill="#fff" stroke="#111" stroke-width="4"/><g>${icon}</g></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="22" y="22" width="76" height="76" transform="rotate(45 60 60)" fill="#fff" stroke="#111" stroke-width="4"/><g>${icon}</g></svg></div>`;
   }
   if (sign.family === "panonceau") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><rect x="12" y="40" width="96" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="6"/><g>${icon}</g></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="12" y="40" width="96" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="6"/><g>${icon}</g></svg></div>`;
   }
-  return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" role="img"><rect x="10" y="10" width="100" height="100" rx="8" fill="#1769e0"/><g fill="#fff" stroke="#fff">${icon}</g></svg></div>`;
+  return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="10" y="10" width="100" height="100" rx="8" fill="#1769e0"/><g fill="#fff" stroke="#fff">${icon}</g></svg></div>`;
 }
 
 // Registers the offline service worker. Wrapped so a failure (unsupported

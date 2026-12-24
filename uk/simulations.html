@@ -68,7 +68,7 @@ const me=(x,y,rot=0)=>car(x,y,rot,"#1769e0","YOU");
 const person=(x,y,c="#f59e0b")=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#0b1220" stroke-width="1.5"/>`;
 const grass=`<rect width="${W}" height="${H}" fill="#7fb069"/>`;
 const arrow=(x1,y1,x2,y2,c="#fde047")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" marker-end="url(#ah)"/>`;
-const wrap=s=>`<svg viewBox="0 0 ${W} ${H}" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#fde047"/></marker></defs>${grass}${s}</svg>`;
+const wrap=s=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Road scene diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#fde047"/></marker></defs>${grass}${s}</svg>`;
 const vroad=road(150,0,100,H)+dash(200,0,200,H);
 const zebra=(y)=>Array.from({length:6},(_,i)=>`<rect x="${156+i*15}" y="${y}" width="9" height="20" fill="#fff"/>`).join("");
 const S=[
