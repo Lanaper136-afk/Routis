@@ -34,6 +34,7 @@
 <section class="page-hero"><p class="eyebrow">Progress</p><h1>Your progress</h1><p>Your scores and your weak topics, saved on this device. Nothing is sent anywhere.</p></section><section class="hm-wrap hm-section"><p id="streak" class="uk-sub"></p>
 <h2>Mock exams</h2><div class="hm-grid prog-grid" id="ser"></div>
 <h2 style="margin-top:32px">Topics to revise</h2><p class="hm-sub">Lowest scores first, from your mock exams. Click a topic to practise it.</p><div id="themes"></div>
+<div id="badges" data-prefix="uk" data-pass="43" data-series="10" data-lang="en"></div>
 <h2 style="margin-top:32px">Best scores</h2><div class="hm-grid prog-grid" id="rows"></div>
 <p style="margin-top:20px"><a class="button primary" href="series.html">Take a mock exam</a> <button class="button secondary" id="reset" type="button">Reset my scores</button></p></section>
     </main>
@@ -67,5 +68,6 @@ else box.innerHTML=rows.map(r=>'<a class="prog-row" href="quiz.html?topic='+r[0]
 const d=store.get("ukDailyQ",null);if(d&&d.streak)document.getElementById("streak").textContent="🔥 "+d.streak+(d.streak>1?" days":" day")+" in a row on the question of the day";
 document.getElementById("reset").onclick=()=>{if(!confirm("Erase all your scores on this device?"))return;["ukBestMock","ukBestHazard","ukBestExpress","ukBestMemory","ukBestSort","ukBestTF","ukDailyQ","ukSeries","ukThemeStats","ukSimBest"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
 </script>
+    <script src="../assets/country-badges.js"></script>
   </body>
 </html>

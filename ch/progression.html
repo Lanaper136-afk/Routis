@@ -33,6 +33,7 @@
 <section class="page-hero"><p class="eyebrow">Progression</p><h1>Ta progression</h1><p>Tes scores et tes thèmes à revoir, enregistrés sur cet appareil. Rien n'est envoyé.</p></section><section class="hm-wrap hm-section"><p id="streak" class="uk-sub"></p>
 <h2>Examens blancs</h2><div class="hm-grid prog-grid" id="ser"></div>
 <h2 style="margin-top:32px">Thèmes à revoir</h2><p class="hm-sub">Les plus faibles d'abord, d'après tes examens blancs. Clique sur un thème pour relire le cours.</p><div id="themes"></div>
+<div id="badges" data-prefix="ch" data-pass="41" data-series="4" data-lang="fr"></div>
 <h2 style="margin-top:32px">Meilleurs scores</h2><div class="hm-grid prog-grid" id="rows"></div>
 <p style="margin-top:20px"><a class="button primary" href="examens.html">Passer un examen blanc</a> <button class="button secondary" id="reset" type="button">Effacer mes scores</button></p></section>
     </main>
@@ -65,5 +66,6 @@ else box.innerHTML=rows.map(r=>'<a class="prog-row" href="'+(r[0]==="signalisati
 const d=store.get("chDailyQ",null);if(d&&d.streak)document.getElementById("streak").textContent="🔥 "+d.streak+(d.streak>1?" jours":" jour")+" de suite à la question du jour";
 document.getElementById("reset").onclick=()=>{if(!confirm("Effacer tous tes scores sur cet appareil ?"))return;["chSimBest","chBestExpress","chBestMemory","chBestSort","chBestTF","chSeries","chThemeStats","chDailyQ"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
 </script>
+    <script src="../assets/country-badges.js"></script>
   </body>
 </html>
