@@ -135,7 +135,7 @@ function signSvg(sign) {
     return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="22" y="22" width="76" height="76" transform="rotate(45 60 60)" fill="#fff" stroke="#111" stroke-width="4"/><g>${icon}</g></svg></div>`;
   }
   if (sign.family === "panonceau") {
-    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="12" y="40" width="96" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="6"/><g>${icon}</g></svg></div>`;
+    return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="12" y="20" width="96" height="82" rx="6" fill="#fff" stroke="#111" stroke-width="6"/><g>${icon}</g></svg></div>`;
   }
   return `<div class="sign-art" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="10" y="10" width="100" height="100" rx="8" fill="#1769e0"/><g fill="#fff" stroke="#fff">${icon}</g></svg></div>`;
 }

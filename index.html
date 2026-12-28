@@ -40,6 +40,12 @@ try{var c=JSON.parse(localStorage.getItem('routis_consent')||'null');if(c&&c.v==
     <style>
 .hero .hero-content .hero-slogan { margin: 4px 0 14px; font-size: clamp(1.25rem, 3vw, 1.7rem); font-weight: 900; color: var(--yellow); max-width: none; }
 .hm-wrap { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+.qdj-share { display: inline-block; margin-top: 10px; font-weight: 800; color: #0f4fb8 }
+.hm-country { margin-top: 22px; text-align: center }
+.hm-country p { margin: 0 0 10px; font-weight: 800; color: #1c2a3a }
+.hm-country-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center }
+.hm-country-links a { padding: 10px 16px; border: 2px solid #c9d3df; border-radius: 999px; background: #fff; color: #141a26; font-weight: 800; text-decoration: none }
+.hm-country-links a:hover { border-color: #1769e0 }
 .hm-section { padding: clamp(36px, 6vw, 64px) 0; }
 .hm-section h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
 .hm-sub { margin: 0 0 24px; color: var(--muted); max-width: 60ch; }
@@ -205,12 +211,23 @@ try{var c=JSON.parse(localStorage.getItem('routis_consent')||'null');if(c&&c.v==
         </div>
       </section>
 
+      <section class="hm-wrap hm-country" aria-labelledby="hm-country-title">
+        <p id="hm-country-title" data-i18n="hm_country_t">Tu passes ton code dans un autre pays ?</p>
+        <div class="hm-country-links">
+          <a href="be/index.html">🇧🇪 <span data-i18n="hm_country_be">Belgique</span></a>
+          <a href="ch/index.html">🇨🇭 <span data-i18n="hm_country_ch">Suisse</span></a>
+          <a href="qc/index.html">🇨🇦 <span data-i18n="hm_country_qc">Québec</span></a>
+          <a href="uk/index.html">🇬🇧 <span data-i18n="hm_country_uk">Royaume-Uni</span></a>
+        </div>
+      </section>
+
       <section class="hm-wrap hm-section" id="qdj" aria-labelledby="qdj-title">
         <div class="qdj-card">
           <div class="qdj-head"><span class="eyebrow" id="qdj-eyebrow">Question du jour</span><span class="qdj-streak" id="qdj-streak" hidden></span></div>
           <h2 id="qdj-title" class="qdj-q"></h2>
           <div class="qdj-opts" id="qdj-opts"></div>
           <p class="qdj-fb" id="qdj-fb" hidden></p>
+          <a class="qdj-share" id="qdj-share" href="jeu-question-du-jour.html" hidden></a>
         </div>
       </section>
 
@@ -319,6 +336,7 @@ try{var c=JSON.parse(localStorage.getItem('routis_consent')||'null');if(c&&c.v==
         <a href="qc/index.html">Canada · Québec</a>
         <a href="be/index.html">Belgique</a>
         <a href="ch/index.html">Suisse</a>
+        <a href="uk/index.html">Royaume-Uni</a>
         <button type="button" id="cookie-manage">Gérer les cookies</button>
       </nav>
       <p>Routis · Révision gratuite du code de la route</p>
@@ -879,18 +897,23 @@ initSliceGame();
     el("qdj-eyebrow").textContent = en ? "Question of the day" : "Question du jour";
     el("qdj-title").textContent = pick(q, "question");
     var box = el("qdj-opts");
-    box.innerHTML = opts.map(function (o, i) { return '<button type="button" data-i="' + i + '"></button>'; }).join("");
-    box.querySelectorAll("button").forEach(function (b, i) { b.textContent = opts[i]; });
+    function rnd(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    var order = opts.map(function (o, i) { return i; }), r = rnd(day * 17 + 3);
+    for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(r() * (k + 1)); var tmp = order[k]; order[k] = order[j]; order[j] = tmp; }
+    box.innerHTML = order.map(function (i) { return '<button type="button" data-i="' + i + '"></button>'; }).join("");
+    box.querySelectorAll("button").forEach(function (b) { b.textContent = opts[Number(b.dataset.i)]; });
     function streakLabel() {
       var n = state.streak || 0;
       var s = el("qdj-streak");
       if (n > 0) { s.hidden = false; s.textContent = "🔥 " + n + (en ? (n > 1 ? " days in a row" : " day") : (n > 1 ? " jours d'affilée" : " jour")); }
     }
     function reveal(sel) {
-      box.querySelectorAll("button").forEach(function (b, i) {
+      box.querySelectorAll("button").forEach(function (b) {
+        var i = Number(b.dataset.i);
         b.disabled = true;
         if (i === q.correctIndex) b.classList.add("correct"); else if (i === sel) b.classList.add("wrong");
       });
+      var sh = el("qdj-share"); if (sh) { sh.hidden = false; sh.textContent = en ? "Share my score" : "Partager mon score"; }
       var fb = el("qdj-fb"); fb.hidden = false;
       fb.textContent = (sel === q.correctIndex ? (en ? "Correct! " : "Bonne réponse ! ") : (en ? "Not quite. " : "Raté. ")) + pick(q, "explanation") + (en ? " Come back tomorrow for a new question." : " Reviens demain pour une nouvelle question.");
     }
@@ -904,6 +927,7 @@ initSliceGame();
       state.streak = (state.last === yk) ? (state.streak || 0) + 1 : 1;
       state.last = key; state.date = key; state.sel = sel;
       if (typeof safeSetJSON === "function") safeSetJSON("dailyQ", state);
+      try { var hk = "routis_qdj_hist", hs = JSON.parse(localStorage.getItem(hk) || "{}"); hs[String(day)] = (sel === q.correctIndex) ? 1 : 0; localStorage.setItem(hk, JSON.stringify(hs)); } catch (e2) {}
       if (typeof recordQuestionAnswer === "function") recordQuestionAnswer(q.id, q.theme, sel === q.correctIndex);
       streakLabel(); reveal(sel);
     });

@@ -1,7 +1,7 @@
 // Service worker for Routis — cache-first offline support.
 // Bump CACHE_VERSION on every deploy that changes any cached file so old
 // caches get cleaned up and users are not stuck on a stale version.
-const CACHE_VERSION = "routis-v57";
+const CACHE_VERSION = "routis-v59";
 const CACHE_NAME = CACHE_VERSION;
 
 // Every file needed to fully use the site offline. Paths are relative to
@@ -93,7 +93,6 @@ const PRECACHE_URLS = [
   "jeu-defi-du-jour.html",
   "jeu-question-du-jour.html",
   "jeu-duel.html",
-  "assets/piege-data.js",
   "jeu-memoire.html",
   "jeu-dangers.html",
   "mentions-legales.html",
